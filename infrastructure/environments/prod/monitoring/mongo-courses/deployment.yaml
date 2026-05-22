@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-exporter-courses
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb-exporter-courses
+  template:
+    metadata:
+      labels:
+        app: mongodb-exporter-courses
+    spec:
+      containers:
+        - name: exporter
+          image: percona/mongodb_exporter:0.40.0
+          args:
+            - "--mongodb.uri=mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongo-courses-svc:27021"
+            - "--collect-all"
+          ports:
+            - containerPort: 9216

@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rabbitmq-ingress
+  namespace: fragata
+  annotations:
+    spec.ingressClassName: traefik
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: fragata-redirect-https@kubernetescrd
+spec:
+  tls:
+    - hosts:
+        - rabbitmq.fragata.com.ve
+      secretName: rabbitmq-cert
+  rules:
+    - host: rabbitmq.fragata.com.ve
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rabbitmq-web-svc
+                port:
+                  number: 15672
+  tls:
+    - hosts:
+        - rabbitmq.fragata.com.ve
+      secretName: rabbitmq-tls

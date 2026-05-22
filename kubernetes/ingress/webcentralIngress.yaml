@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: webcentral-ingress
+  namespace: fragata
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  tls:
+    - hosts:
+        - webcentral.fragata.com.ve
+      secretName: webcentral-cert
+  rules:
+    - host: webcentral.fragata.com.ve
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: webcentral-svc
+                port:
+                  number: 3005

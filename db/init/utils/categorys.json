@@ -1,0 +1,115 @@
+[
+  {
+    "category": "Educacion_media",
+    "name": "Educación Media",
+    "entries": {
+      "estado": true,
+      "municipio": false,
+      "parroquia": false,
+      "liceo": false,
+      "section": false
+    },
+    "roles": [
+      {
+        "rol": "student",
+        "entries": []
+      },
+      {
+        "rol": "teacher",
+        "entries": ["cedula"]
+      },
+      {
+        "rol": "helper",
+        "entries": []
+      },
+      {
+        "rol": "coordinator",
+        "entries": ["cedula"]
+      }
+    ],
+    "evaluation": true,
+    "institutionType": "liceos",
+    "institutions": ["GUARICO"],
+    "imgUrl": "/courseIMG/category/categoria-media.webp"
+  },
+  {
+    "category": "Educacion_superior",
+    "name": "Educación Universitaria",
+    "entries": {
+      "universidad": true,
+      "carrera": true,
+      "cedula": false,
+      "section": false
+    },
+    "roles": [
+      {
+        "rol": "student",
+        "entries": []
+      },
+      {
+        "rol": "teacher",
+        "entries": []
+      },
+      {
+        "rol": "helper",
+        "entries": []
+      },
+      {
+        "rol": "coordinator",
+        "entries": []
+      }
+    ],
+    "evaluation": true,
+    "institutionType": "liceos",
+    "institutions": ["GUARICO"],
+    "imgUrl": "/courseIMG/category/categorias-universitaria.webp"
+  },
+  {
+    "category": "Visitante",
+    "name": "Invitado",
+    "entries": {},
+    "roles": [
+      {
+        "rol": "visitant",
+        "entries": []
+      }
+    ],
+    "evaluation": false,
+    "institutionType": "liceos",
+    "institutions": ["GUARICO"],
+    "imgUrl": "/courseIMG/category/categorias-visitante.webp"
+  },
+  {
+    "category": "Semillero",
+    "name": "Semillero",
+    "entries": {
+      "estado": true,
+      "municipio": false,
+      "parroquia": false,
+      "liceo": false,
+      "section": false
+    },
+    "roles": [
+      {
+        "rol": "student",
+        "entries": []
+      },
+      {
+        "rol": "teacher",
+        "entries": ["cedula"]
+      },
+      {
+        "rol": "helper",
+        "entries": []
+      },
+      {
+        "rol": "coordinator",
+        "entries": ["cedula"]
+      }
+    ],
+    "evaluation": true,
+    "institutionType": "liceos",
+    "institutions": ["GUARICO"],
+    "imgUrl": "/courseIMG/category/categoria-media.webp"
+  }
+]

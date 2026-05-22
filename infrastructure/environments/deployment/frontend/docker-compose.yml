@@ -1,0 +1,70 @@
+################################## info ########################################
+#run modes
+#sudo docker compose --profile dev up --build
+#sudo docker compose --profile prod up --build
+#red
+#sudo docker network create --subnet=172.28.0.0/24 fragataTest
+networks:
+  fragataTest:
+    external: true
+
+x-environment-WEB: &env-WEB
+  NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-test5h1nz0}
+  MS_PORT_WEB: "${MS_PORT_WEB:-3005}:${MS_PORT_WEB:-3005}"
+  JWT_SECRET: ${JWT_SECRET:-test5h1nz0}
+  #web mongo user
+  USERS_MONGODB_URI: ${USERS_MONGODB_URI:-mongodb://userExample:examplex321@172.28.0.1:27020}
+  USERS_DB: ${USERS_DB:-Fragata_Users}
+
+  USERS_COLLECTION: ${USERS_COLLECTION:-Users}
+  NEXT_PUBLIC_MODE_ENV: ${NEXT_PUBLIC_MODE_ENV:-dev}
+  NEXT_PUBLIC_MODE_DEBUG_ENV: ${NEXT_PUBLIC_MODE_DEBUG_ENV:-debug}
+  NEXTAUTH_URL: ${NEXTAUTH_URL:-http://172.28.0.1:8080}
+  USERS_TIME_SESSION: ${USERS_TIME_SESSION:-6000}
+
+  NEXT_PUBLIC_MICROCOURSE: ${NEXT_PUBLIC_MICROCOURSE:-http://172.28.0.1:8080/mscourses}
+  NEXT_PUBLIC_API_GATEWAY: ${NEXT_PUBLIC_API_GATEWAY:-http://172.28.0.1:8080}
+  NEXT_PUBLIC_SYNC: ${NEXT_PUBLIC_SYNC:-http://172.28.0.1:8080/mssync}
+  NEXT_PUBLIC_VIDEOS: ${NEXT_PUBLIC_VIDEOS:-http://172.28.0.1:8080/msvideos}
+  NEXT_PUBLIC_ANALISIS: ${NEXT_PUBLIC_ANALISIS:-http://200.44.171.177:9166}
+
+
+
+services:
+  webcentral_dev:
+    profiles:
+      - dev
+    container_name: webcentral
+    build:
+      target: dev
+      context: ${CLONE_PATH:-.}
+      args:
+        <<:
+          - *env-WEB
+    ports:
+      - "${MS_PORT_WEB:-3005}:3000"
+    networks:
+      fragataTest:
+        ipv4_address: 172.28.0.19
+    environment:
+      <<:
+        - *env-WEB
+  webcentral_prod:
+    container_name: webcentral
+    profiles:
+      - prod
+    build:
+      target: production
+      context: ${CLONE_PATH:-.}
+      args:
+        <<:
+          - *env-WEB
+    ports:
+      - "${MS_PORT_WEB:-3005}:3000"
+
+    networks:
+      fragataTest:
+        ipv4_address: 172.28.0.19
+    environment:
+      <<:
+        - *env-WEB

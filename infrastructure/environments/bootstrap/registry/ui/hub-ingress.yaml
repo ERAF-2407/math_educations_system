@@ -1,0 +1,19 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: registry-hub
+  namespace: registry
+spec:
+  entryPoints:
+    - websecure
+  routes:
+  - match: Host(`hub.fragata.com.ve`)
+    kind: Rule
+    services:
+    - name: registry-ui
+      port: 80
+    middlewares:
+      - name: cors-middleware
+        namespace: registry
+  tls:
+    secretName: hub-tls-secret  # Puedes usar el mismo o diferente

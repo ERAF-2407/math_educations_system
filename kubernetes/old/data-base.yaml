@@ -1,0 +1,463 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongo-credentials
+  namespace: fragata
+type: Opaque
+data:
+  MONGO_INITDB_ROOT_USERNAME: dXNlckV4YW1wbGU=  # userExample en base64
+  MONGO_INITDB_ROOT_PASSWORD: ZXhhbXBsZXgzMjE=  # examplex321 en base64
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/data/redis  # Cambia esto por la ruta que desees usar
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-utils-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/data/mongo-utils  # Cambia esto por la ruta que desees usar
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-utils-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-async-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/data/mongo-async  # Cambia esto por la ruta que desees usar
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-async-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-users-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/data/mongo-users  # Cambia esto por la ruta que desees usar
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-users-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-courses-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /mnt/data/mongo-courses  # Cambia esto por la ruta que desees usar
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongo-courses-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: local-path
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-gateway
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:alpine  # Usa una versión más ligera
+          ports:
+            - containerPort: 6379
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
+      volumes:
+        - name: redis-data
+          persistentVolumeClaim:
+            claimName: redis-pvc
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-utils
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-utils
+  template:
+    metadata:
+      labels:
+        app: mongo-utils
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:6.0.8
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - name: mongo-utils-data
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: mongo-utils-data
+          persistentVolumeClaim:
+            claimName: mongo-utils-pvc
+        - name: mongo-init
+          configMap:
+            name: mongo-init-utils  # Asegúrate de crear este ConfigMap
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-async
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-async
+  template:
+    metadata:
+      labels:
+        app: mongo-async
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:6.0.8
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - name: mongo-async-data
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: mongo-async-data
+          persistentVolumeClaim:
+            claimName: mongo-async-pvc
+        - name: mongo-init
+          configMap:
+            name: mongo-init-async  # Asegúrate de crear este ConfigMap
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-users
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-users
+  template:
+    metadata:
+      labels:
+        app: mongo-users
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:6.0.8
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - name: mongo-users-data
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: mongo-users-data
+          persistentVolumeClaim:
+            claimName: mongo-users-pvc
+        - name: mongo-init
+          configMap:
+            name: mongo-init-users  # Asegúrate de crear este ConfigMap
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-courses
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-courses
+  template:
+    metadata:
+      labels:
+        app: mongo-courses
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:6.0.8
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-credentials
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - name: mongo-courses-data
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: mongo-courses-data
+          persistentVolumeClaim:
+            claimName: mongo-courses-pvc
+        - name: mongo-init
+          configMap:
+            name: mongo-init-courses  # Asegúrate de crear este ConfigMap
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init-utils
+  namespace: fragata
+data:
+  init.js: |
+    const fs = require('fs');
+    db = db.getSiblingDB('Fragata_Utils');
+    const collections = ['categorys', 'institutions', 'roles', 'segurityquestions'];
+    const CollectionsEmptyList = ['Messages_rabbitmq'];
+
+    collections.forEach((collection) => {
+      const filePath = `/docker-entrypoint-initdb.d/${collection}.json`;
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      db[collection].insertMany(data);
+    });
+
+    CollectionsEmptyList.forEach((collection) => {
+      db.createCollection(collection);
+    });
+
+    console.log(`
+      ------------------- Completado ---------------------
+      Se creo DB Fragata_Utils
+      Se crearon colecciones ${collections.join(', ')}
+      Se crearon colecciones vacias ${CollectionsEmptyList.join(', ')}
+    `);
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init-async
+  namespace: fragata
+data:
+  init.js: |
+    const fs = require('fs');
+    db = db.getSiblingDB('Fragata_Sync');
+    const CollectionsEmptyList = ['Messages_rabbitmq'];
+    CollectionsEmptyList.forEach((collection) => {
+      db.createCollection(collection);
+    });
+    console.log(`
+      ------------------- Completado ---------------------
+      Se creo DB Fragata_Sync
+      Se crearon colecciones vacias ${CollectionsEmptyList.join(', ')}
+    `);
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init-users
+  namespace: fragata
+data:
+  init.js: |
+    const fs = require('fs');
+    db = db.getSiblingDB('Fragata_Users');
+    const CollectionsEmptyList = ['Messages_rabbitmq'];
+    CollectionsEmptyList.forEach((collection) => {
+      db.createCollection(collection);
+    });
+    console.log(`
+      ------------------- Completado ---------------------
+      Se creo DB Fragata_Users
+      Se crearon colecciones vacias ${CollectionsEmptyList.join(', ')}
+    `);
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init-courses
+  namespace: fragata
+data:
+  init.js: |
+    const fs = require('fs');
+    db = db.getSiblingDB('Fragata_Courses');
+    const collections = ['Courses_available', 'Courses_general'];
+    const CollectionsEmptyList = ['Messages_rabbitmq'];
+
+    collections.forEach((collection) => {
+      const filePath = `/docker-entrypoint-initdb.d/${collection}.json`;
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      db[collection].insertMany(data);
+    });
+
+    CollectionsEmptyList.forEach((collection) => {
+      db.createCollection(collection);
+    });
+
+    console.log(`
+      ------------------- Completado ---------------------
+      Se creo DB Fragata_Courses
+      Se crearon colecciones ${collections.join(', ')}
+      Se crearon colecciones vacias ${CollectionsEmptyList.join(', ')}
+    `);

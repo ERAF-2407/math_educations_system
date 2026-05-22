@@ -1,0 +1,14 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: dev-tls-secret
+  namespace: fragata-dev
+spec:
+  secretName: dev-tls-secret
+  commonName: dev.fragata.com.ve
+  dnsNames:
+    - dev.fragata.com.ve
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer

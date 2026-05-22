@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-credentials-prd
+  namespace: fragata-dev
+data:
+  MONGO_INITDB_ROOT_USERNAME: "fragata"
+  MONGO_INITDB_ROOT_PASSWORD: "NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk"
+  MINIO_ROOT_USER: "justin"
+  MINIO_ROOT_PASSWORD: "ziboYdHe1XlSW6SMQjPUERpVzDu1UHBKXx13XJWu"
+  MINIO_ENDPOINT: "fragata-minios-svc"
+  MINIO_USE_SSL: "false"

@@ -1,0 +1,11 @@
+volumes/*
+DBvolumes
+clone.sh
+update.sh
+front/.env
+backend/.env
+db/.env
+kubernetes/data-base/DBvolumes
+kubernetes/backend/volumes/*
+/minio_data
+logs

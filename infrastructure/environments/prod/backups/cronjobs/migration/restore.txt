@@ -1,0 +1,54 @@
+# async
+
+apt install unzip openssh-server
+
+scp -P 9005 afigueroa@200.44.171.177:/home/administrator/backups/async/migration_fragata_async_250814.zip /tmp/migration_fragata_async_250814.zip
+ 
+unzip /tmp/migration_fragata_async_250814.zip -d /tmp/migration_fragata_async_250814
+
+mongorestore --drop --host 127.0.0.1 --port 27017 --username fragata --password NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk --authenticationDatabase admin /tmp/migration_fragata_async_250814/migration_fragata_async_250814/
+
+#######################################################################################################################################################################################################################
+# courses
+
+apt install unzip 
+
+scp -P 9005 afigueroa@200.44.171.177:/home/administrator/backups/courses/migration_fragata_courses_250814.zip /tmp/migration_fragata_courses_250814.zip
+ 
+unzip /tmp/migration_fragata_courses_250814.zip -d /tmp/migration_fragata_courses_250814
+
+mongorestore --drop --host 127.0.0.1 --port 27017 --username fragata --password NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk --authenticationDatabase admin /tmp/migration_fragata_courses_250814/migration_fragata_courses_250814/
+
+#######################################################################################################################################################################################################################
+# notifications
+
+apt install unzip 
+
+scp -P 9005 afigueroa@200.44.171.177:/home/administrator/backups/notifications/migration_fragata_notifications_250814.zip /tmp/migration_fragata_notifications_250814.zip
+ 
+unzip /tmp/migration_fragata_notifications_250814.zip -d /tmp/migration_fragata_notifications_250814
+
+mongorestore --drop --host 127.0.0.1 --port 27017 --username fragata --password NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk --authenticationDatabase admin /tmp/migration_fragata_notifications_250814/migration_fragata_notifications_250814/
+
+#######################################################################################################################################################################################################################
+# users
+
+apt install unzip 
+
+scp -P 9005 afigueroa@200.44.171.177:/home/administrator/backups/users/migration_fragata_users_250814.zip /tmp/migration_fragata_users_250814.zip
+ 
+unzip /tmp/migration_fragata_users_250814.zip -d /tmp/migration_fragata_users_250814
+
+mongorestore --drop --host 127.0.0.1 --port 27017 --username fragata --password NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk --authenticationDatabase admin /tmp/migration_fragata_users_250814/migration_fragata_users_250814/
+
+#######################################################################################################################################################################################################################
+# utils
+
+apt install unzip openssh-server
+
+
+scp -P 9005 afigueroa@200.44.171.177:/home/administrator/backups/utils/migration_fragata_utils_250814.zip /tmp/migration_fragata_utils_250814.zip
+ 
+unzip /tmp/migration_fragata_utils_250814.zip -d /tmp/migration_fragata_utils_250814
+
+mongorestore --drop --host 127.0.0.1 --port 27017 --username fragata --password NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk --authenticationDatabase admin /tmp/migration_fragata_utils_250814/migration_fragata_utils_250814/

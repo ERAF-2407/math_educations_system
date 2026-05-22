@@ -1,0 +1,81 @@
+[
+    {
+        "firstName": "Fragata",
+        "secondName": "Admin",
+        "surname": "fragata",
+        "secondSurname": "admin",
+        "email": "admin@gmail.com",
+        "password": "$2a$10$bfZ/y7h4IjKlSntcuTRLPOxCT8jzo3V/5uzkkCfgD/pBs5tR78oCO",
+        "gender": "Otro",
+        "movilToken": "middleware",
+        "rol": "admin",
+        "roleVerification": true,
+        "courses": [],
+        "userStatus": "active",
+        "segurityQuestions": [
+          [
+            {
+              "question": "¿Cuál es tu color favorito?",
+              "key": "color",
+              "response": "$2a$10$2UGfjH9gL8CHqhzOH1Yi7.gbcyHmDk0IY4XfbIRovQviNZbBaieYS"
+            },
+            {
+              "question": "¿Cuál es Nombre de tu mascota?",
+              "key": "petName",
+              "response": "$2a$10$ZwuQ1SSG79wQnOqDMgrZg.lNq1RIVHRSxNIkn.OJPhV19TmabBx42"
+            },
+            {
+              "question": "¿Cuál es tu deporte favorito?",
+              "key": "sport",
+              "response": "$2a$10$SapOoSKrqjpP5ODFAcooTO8l6hTbGMqw3svl8IG/HnbRJPxUEv61K"
+            },
+            {
+              "question": "¿Fruta favorita?",
+              "key": "fruit",
+              "response": "$2a$10$YZ56fKP9Jqn9Mnp/rpG8OO10Zvsv0spaTA6HuYed.hJep3Z9rtFcO"
+            }
+          ]
+        ],
+        "registrationDate": 1727283090953
+      },
+      {
+       
+        "firstName": "Fragata",
+        "secondName": "fragata",
+        "surname": "Usuario",
+        "secondSurname": "usuario",
+        "email": "user@gmail.com",
+        "password": "$2a$10$Zx0ow8XR0GZUKAuPlekBhuEY87d35Ddz1aZ95RSBUcctE98wSMuoe",
+        "gender": "Otro",
+        "movilToken": "middleware",
+        "rol": "user",
+        "roleVerification": false,
+        "courses": [],
+        "userStatus": "active",
+        "segurityQuestions": [
+          [
+            {
+              "question": "¿Cuál es tu color favorito?",
+              "key": "color",
+              "response": "$2a$10$kad9ilm1kMn2V7WOqvMAsuYg8mHibMs34VjYSCTG8lbBkln.wKrP6"
+            },
+            {
+              "question": "¿Cuál es Nombre de tu mascota?",
+              "key": "petName",
+              "response": "$2a$10$qz5Dy4/umtyid2Er5wtTnOnLLA74R19tN5IjHRIoHdauV9/xPKld2"
+            },
+            {
+              "question": "¿Cuál es tu deporte favorito?",
+              "key": "sport",
+              "response": "$2a$10$2Ms.KTdJ6EE26bOs/NWRXO2rUwZMg/ap434jteoSyE5lWGrT56cKu"
+            },
+            {
+              "question": "¿Fruta favorita?",
+              "key": "fruit",
+              "response": "$2a$10$ajpZ93mcIFra500BLrOWW.DKfdoWXsn4H9hDQAsidlQh26fKiZOxO"
+            }
+          ]
+        ],
+        "registrationDate": 1727292510220
+      }
+]

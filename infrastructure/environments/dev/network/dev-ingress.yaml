@@ -1,0 +1,62 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fragata-dev-ingress
+  namespace: fragata-dev
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    #spec.ingressClassName: traefik
+    traefik.ingress.kubernetes.io/router.middlewares: fragata-dev-redirect-https@kubernetescrd,fragata-dev-strip-rabbitmq@kubernetescrd
+
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - dev.fragata.com.ve
+      secretName: fragata-dev-tls
+  rules:
+    - host: dev.fragata.com.ve
+      http:
+        paths:
+          - path: /msvideos
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-videos-svc
+                port:
+                  number: 3070
+          - path: /mssync
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-async-svc
+                port:
+                  number: 3020
+          - path: /mscourses
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-courses-svc
+                port:
+                  number: 3050
+          - path: /gateway
+            pathType: Prefix
+            backend:
+              service:
+                name: apigateway-svc
+                port:
+                  number: 3002
+          - path: /rabbitmq
+            pathType: Prefix
+            backend:
+              service:
+                name: rabbitmq-web-svc
+                port:
+                  number: 15672
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: webcentral-svc
+                port:
+                  number: 3005

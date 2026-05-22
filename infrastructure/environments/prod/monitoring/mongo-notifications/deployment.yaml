@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-exporter-notifications
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb-exporter-notifications
+  template:
+    metadata:
+      labels:
+        app: mongodb-exporter-notifications
+    spec:
+      containers:
+        - name: exporter
+          image: percona/mongodb_exporter:0.40.0
+          args:
+            - "--mongodb.uri=mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongo-notifications-svc:27022"
+            - "--collect-all"
+          ports:
+            - containerPort: 9216

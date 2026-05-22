@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-env
+  namespace: fragata
+data:
+### Principales ###
+  MS_PORT_WEB: "3005"
+  JWT_SECRET: "examplex321"
+  AUTH_SECRET: "test5h1nz0"
+### Next ###
+  NEXTAUTH_SECRET: "test5h1nz0"
+  NEXT_PUBLIC_MODE_ENV: "prod"
+  NEXTAUTH_URL: "https://newplatform.fragata.com.ve"
+  NEXT_PUBLIC_MICROCOURSE: "https://newplatform.fragata.com.ve/mscourses"
+  NEXT_PUBLIC_API_GATEWAY: "https://newplatform.fragata.com.ve"
+  NEXT_PUBLIC_SYNC: "https://newplatform.fragata.com.ve/mssync"
+### Users ###
+  USERS_MONGODB_URI: "mongodb://userExample:examplex321@mongo-users-svc:27020"
+  USERS_DB: "Fragata_Users"
+  USERS_COLLECTION: "Users"
+  USERS_TIME_SESSION: "6000"
+### Rabbitmq ###
+  RABBITMQ_URL: "amqp://admin:123456@rabbitmq-svc"
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activitys"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="

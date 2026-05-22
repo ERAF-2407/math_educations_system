@@ -1,0 +1,17 @@
+[
+  {
+    "questions": {
+      "color": "¿Cuál es tu color favorito?",
+      "sport": "¿Cuál es tu deporte favorito?",
+      "petName": "¿Cuál es Nombre de tu mascota?",
+      "car": "¿Modelo de auto preferido?",
+      "city": "¿Ciudad favorita?",
+      "footballTeam": "¿Equipo de fútbol preferido?",
+      "fruit": "¿Fruta favorita?",
+      "movie": "¿Cuál es tu película favorita?",
+      "actor": "¿Cuál es tu actor favorito?",
+      "song": "¿Cuál es tu canción favorita?",
+      "game": "¿Cuál es tu videojuego preferido?"
+    }
+  }
+]

@@ -1,0 +1,113 @@
+### PV ###
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: rabbitmq-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: rabbitmq-pvc
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/rabbitmq
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: apigateway-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/api_gateway
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ms-mg-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/MS-MG
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ms-nv-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/numeros-y-variables
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ms-utils-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/fragata-utils
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: fragata-courses-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/microcurses
+  storageClassName: local-path
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: fragata-async-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/backend/volumes/ms_sync
+  storageClassName: local-path

@@ -1,0 +1,37 @@
+[
+  {
+    "level": "course",
+    "rolCourse": "student",
+    "name": "Estudiante"
+  },
+  {
+    "level": "course",
+    "rolCourse": "teacher",
+    "name": "Profesor"
+  },
+  {
+    "level": "course",
+    "rolCourse": "coordinator",
+    "name": "Coordinador"
+  },
+  {
+    "level": "system",
+    "rol": "admin",
+    "name": "Administrador"
+  },
+  {
+    "level": "system",
+    "rol": "user",
+    "name": "Usuario"
+  },
+  {
+    "level": "course",
+    "rolCourse": "CDCE",
+    "name": "CDCE"
+  },
+  {
+    "level": "system",
+    "rol": "root",
+    "name": "Root"
+  }
+]

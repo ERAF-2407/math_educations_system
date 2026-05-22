@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: fragata
+data:
+  MS_UTILS_MONGODB_URI: "mongodb://userExample:examplex321@mongo-utils-svc:27018/"
+  MS_UTILS_PORT: "3040"
+  MS_UTILS_HOST: "ms-utils-svc"
+  MS_UTILS_DB: "Fragata_Utils"
+  MS_UTILS_COLLECTION_CATEGORY: "Categorias"
+  MS_UTILS_COLLECTION_INSTITUTIONS: "Instituciones"
+  MS_UTILS_COLLECTION_QUESTIONS: "Security_questions"
+  MS_SYNC_MONGODB_URI: "mongodb://userExample:examplex321@mongo-async-svc:27019/"
+  MS_SYNC_PORT: "3020"
+  MS_SYNC_HOST: "fragata-async-svc"
+  MS_SYNC_DB: "Fragata_Sync"
+  MS_SYNC_COLLECTION: "P20241"
+  MS_SYNC_INDEXFIELD: "idCurse"
+  MS_SYNC_HASHBODY_COLLECTION: "collectionHashBody"
+  MS_USERS_MONGODB_URI: "mongodb://userExample:examplex321@mongo-users-svc:27020/"
+  MS_USERS_DB: "Fragata_Users"
+  MS_USERS_COLLECTION: "users"
+  MS_COURSES_HOST: "fragata-courses-svc"
+  MS_COURSES_PORT: "3050"
+  MS_COURSES: "http://fragata-courses-svc:3050"
+  MS_COURSES_MONGODB_URI: "mongodb://userExample:examplex321@mongo-courses-svc:27021/"
+  MS_COURSES_COLLECTION: "Fragata_Courses"
+  MS_COURSES_INDEXFIELD: "idCurse"
+  MS_COURSES_DB: "Fragata_Courses"
+  MS_COURSES_COLLECTION_GENERAL: "Courses_general"
+  MS_COURSES_COLLECTION_AVAILABLE: "Courses_available"
+  MS_COURSES_COLLECTION_EXAMS: "Exams_available"
+  MS_PORT_GATEWAY: "3002"
+  MS_MG_HOST: "ms-mg-svc"
+  MS_MG_PORT: "3010"
+  MS_NV_PORT: "3011"
+  MS_NV_HOST: "ms-nv-svc"
+  REDIS_HOST: "redis-svc"
+  REDIS_PORT: "6379"
+  RABBITMQ_URL: "amqp://admin:123456@rabbitmq-svc"
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activities"
+  RABBITMQ_EXCHANGE_EVALUATIONS: "evaluations"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="
+  RABBITMQ_COLLECTION_MESSAGES: "Messages_rabbitmq"
+  RABBITMQ_DEFAULT_USER: "admin"
+  RABBITMQ_DEFAULT_PASS: "123456"
+  WEB_HOST: "http://webcentral-svc:3005"
+  MS_GATEWAY_HOST: "http://apigateway-svc:3002"
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: fragata
+data:
+  nginx.conf: |
+    http {
+        upstream webfragata {
+            server ${WEB_HOST};
+        }
+
+        upstream gateway {
+            server ${MS_GATEWAY_HOST};
+        }
+
+        server {
+            listen 8080;
+            resolver 127.0.0.11 valid=5s;
+            include /etc/nginx/mime.types;
+
+            location / {
+                proxy_pass http://webfragata;
+            }
+
+            location /gateway {
+                proxy_pass http://gateway;
+            }
+        }
+    }

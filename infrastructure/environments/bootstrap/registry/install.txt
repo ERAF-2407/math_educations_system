@@ -1,0 +1,71 @@
+# Crear directorio para certificados
+mkdir -p registry-certs
+cd registry-certs
+
+# Generar clave privada y certificado self-signed
+openssl req -newkey rsa:4096 -nodes -sha256 \
+  -keyout registry.key -x509 -days 365 \
+  -out registry.crt \
+  -subj "/CN=registry.docker.local" \
+  -addext "subjectAltName=DNS:registry.docker.local,IP:38.242.213.159"
+
+# Verificar certificado
+openssl x509 -in registry.crt -text -noout
+
+# Crear namespace
+kubectl create namespace registry
+
+# Crear secret con los certificados
+kubectl create secret tls registry-tls \
+  --namespace=registry \
+  --key=~/registry-certs/registry.key \
+  --cert=~/registry-certs/registry.crt
+
+# Instalar Docker Registry con Helm (con HTTPS)
+# Instalar con el archivo de valores
+helm install docker-registry twuni/docker-registry \
+  --namespace registry \
+  -f registry-values.yaml
+
+# Copiar certificado a todos los nodos
+sudo mkdir -p /usr/local/share/ca-certificates/
+sudo cp ~/registry-certs/registry.crt /usr/local/share/ca-certificates/docker-registry.crt
+sudo update-ca-certificates
+
+# Para K3s, también copiar al directorio de certificados
+sudo mkdir -p /etc/rancher/k3s/ssl/
+sudo cp ~/registry-certs/registry.crt /etc/rancher/k3s/ssl/docker-registry.crt
+
+# Reiniciar K3s
+sudo systemctl restart k3s
+
+# Crear directorio Docker daemon
+sudo mkdir -p /etc/docker/certs.d/38.242.213.159:31762
+
+# Copiar certificado
+sudo cp ~/registry-certs/registry.crt /etc/docker/certs.d/38.242.213.159:31762/ca.crt
+
+# Reiniciar Docker
+sudo systemctl restart docker
+
+# Verificar que el registry está funcionando
+kubectl get all -n registry
+
+# Probar conexión HTTPS
+curl -vk https://38.242.213.159:31762/v2/_catalog
+
+# Login al registry
+docker login https://38.242.213.159:31762 -u admin -p un4cl4v3f4c1l
+
+# Probar push/pull
+docker pull alpine
+docker tag alpine 38.242.213.159:31762/test/alpine:latest
+docker push 38.242.213.159:31762/test/alpine:latest
+
+
+kubectl create secret docker-registry regcred \
+  --docker-server=https://registry.fragata.com.ve \
+  --docker-username=admin \
+  --docker-password=TU_PASSWORD_AQUÍ \
+  --docker-email=admin@fragata.com.ve \
+  --namespace=fragata-dev

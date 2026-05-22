@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-users
+  namespace: fragata-dev
+spec:
+  clusterIP: None # Requerido para StatefulSet
+  selector:
+    app: mongodb-users
+  ports:
+    - port: 31020
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-users-external-1
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-users-0
+  ports:
+    - port: 31020
+      targetPort: 27017
+      nodePort: 32420
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-users-external-2
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-users-1
+  ports:
+    - port: 31020
+      targetPort: 27017
+      nodePort: 32520
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-users-external-3
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-users-2
+  ports:
+    - port: 31020
+      targetPort: 27017
+      nodePort: 32620

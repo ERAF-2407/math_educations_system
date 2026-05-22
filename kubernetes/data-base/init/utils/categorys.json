@@ -1,0 +1,14 @@
+[
+  {
+    "category": "Educacion_media",
+    "name": "Educacion Media"
+  },
+  {
+    "category": "Educacion_superior",
+    "name": "Educacion Universitaria"
+  },
+  {
+    "category": "Visitante",
+    "name": "Invitado"
+  }
+]

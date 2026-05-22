@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-courses
+  namespace: fragata-dev
+spec:
+  clusterIP: None # Requerido para StatefulSet
+  selector:
+    app: mongodb-courses
+  ports:
+    - port: 31021
+      targetPort: 27017
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-courses-external-1
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-courses-0
+  ports:
+    - port: 31021
+      targetPort: 27017
+      nodePort: 32421
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-courses-external-2
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-courses-1
+  ports:
+    - port: 31021
+      targetPort: 27017
+      nodePort: 32521
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-courses-external-3
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-courses-2
+  ports:
+    - port: 31021
+      targetPort: 27017
+      nodePort: 32621

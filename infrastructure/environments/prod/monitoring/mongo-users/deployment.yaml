@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-exporter-users
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb-exporter-users
+  template:
+    metadata:
+      labels:
+        app: mongodb-exporter-users
+    spec:
+      containers:
+        - name: exporter
+          image: percona/mongodb_exporter:0.40.0
+          args:
+            - "--mongodb.uri=mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongo-users-svc:27020"
+            - "--collect-all"
+          ports:
+            - containerPort: 9216

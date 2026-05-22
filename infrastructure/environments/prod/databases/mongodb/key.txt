@@ -1,0 +1,8 @@
+# asi se crea el key para que los nodos del cluster se comuniquen entre ellos
+
+openssl rand -base64 756 > mongo-keyfile
+chmod 400 mongo-keyfile
+
+kubectl create secret generic mongodb-keyfile \
+  --from-file=keyfile=mongo-keyfile \
+  -n fragata

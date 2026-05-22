@@ -1,0 +1,14 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    additionalArguments:
+      - "--entrypoints.web.respondingTimeouts.readTimeout=3600s"
+      - "--entrypoints.web.respondingTimeouts.writeTimeout=3600s"
+      - "--entrypoints.web.respondingTimeouts.idleTimeout=3600s"
+      - "--entrypoints.websecure.respondingTimeouts.readTimeout=3600s"
+      - "--entrypoints.websecure.respondingTimeouts.writeTimeout=3600s"
+      - "--entrypoints.websecure.respondingTimeouts.idleTimeout=3600s"

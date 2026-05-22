@@ -1,0 +1,30 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: newplatform-ingress
+  namespace: fragata # Cambia esto al namespace correspondiente
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - match: PathPrefix(`/`)
+      kind: Rule
+      services:
+        - name: webcentral-svc # Cambia esto al nombre del servicio que apunta a WEB_HOST
+          port: 3005 # Cambia esto al puerto correspondiente
+    - match: PathPrefix(`/gateway`)
+      kind: Rule
+      services:
+        - name: apigateway-svc # Cambia esto al nombre del servicio que apunta a MS_GATEWAY_HOST
+          port: 3002 # Cambia esto al puerto correspondiente
+    - match: PathPrefix(`/mscourses`)
+      kind: Rule
+      services:
+        - name: fragata-courses-svc # Cambia esto al nombre del servicio que apunta a WEB_HOST
+          port: 3050 # Cambia esto al puerto correspondiente
+
+  tls:
+    - hosts:
+        - newplatform.fragata.com.ve
+      secretName: newplatform-tls

@@ -1,0 +1,68 @@
+[
+  {
+    "level": "course",
+    "rolCourse": "student",
+    "name": "Estudiante",
+    "numberLvl": 10
+  },
+  {
+    "level": "course",
+    "rolCourse": "teacher",
+    "name": "Profesor",
+    "numberLvl": 30
+  },
+  {
+    "level": "course",
+    "rolCourse": "coordinator",
+    "name": "Coordinador",
+    "numberLvl": 40
+  },
+  {
+    "level": "system",
+    "rol": "admin",
+    "name": "Administrador",
+    "numberLvl": 60
+  },
+  {
+    "level": "system",
+    "rol": "user",
+    "name": "Usuario",
+    "numberLvl": 10
+  },
+  {
+    "level": "system",
+    "rol": "root",
+    "name": "Root",
+    "numberLvl": 90
+  },
+  {
+    "level": "system",
+    "rol": "category_0",
+    "name": "Categorías",
+    "numberLvl": 20
+  },
+  {
+    "level": "system",
+    "rol": "category_1",
+    "name": "CDCE",
+    "numberLvl": 20
+  },
+  {
+    "level": "system",
+    "rol": "category_2",
+    "name": "Educación Universitaria",
+    "numberLvl": 20
+  },
+  {
+    "level": "system",
+    "rol": "category_3",
+    "name": "Invitado",
+    "numberLvl": 20
+  },
+  {
+    "level": "course",
+    "rolCourse": "helper",
+    "name": "Multiplicador",
+    "numberLvl": 20
+  }
+]

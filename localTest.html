@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página 6</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" type="text/css" href="http://localhost:3002/gateway/file/MG/CSS/generic/jsxgraph" />
+  <link rel="stylesheet" type="text/css" href="http://localhost:3002/gateway/file/MG/CSS/generic/styles" />
+  <link rel="stylesheet" type="text/css" href="http://localhost:3002/gateway/file/MG/CSS/generic/generalStylesFragata" />
+  <!-- http://localhost:3002/gateway/file/MG/CSS/generic/jsxgraph -->
+  <script src="http://localhost:3002/gateway/file/MG/ENG/genericEngines/polyfillsAllUsed"></script>
+  <!-- http://localhost:3002/gateway/file/MG/LIB/library/mathLive -->
+</head>
+
+<body>
+  <div class="containerNormal background-gray">
+    <h3>Operaciones con curvas</h3>
+    <hr>
+    <p class="infoText">Seleccione la simetría de cada gráfica. Con respecto al eje X, eje Y o bisectriz.</p>
+
+    <div class=" d-flex flex-wrap justify-content-center">
+
+      <div class="defSym" data-board="board_1"></div>
+      <div class="defSym" data-board="board_2"></div>
+      <div class="defSym" data-board="board_3"></div>
+      <div class="defSym" data-board="board_4"></div>
+    </div>
+
+
+  </div>
+  <!--                                            template                                  -->
+
+  <!--                                    fin  template                                 -->
+
+  <template id="tmp-sym">
+
+    <div id="artifacts" class="d-flex flex-column borderDefault m-2 mt-5 squares-div">
+      <!--  style="width: 700px; height: 600px; max-width: 600px; max-height: 850px;" -->
+      <div class="defRoadBoard jxgbox mb-1 boardResp" data-board="board_0" data-artifact="artifact_1"></div>
+      <div class="d-flex flex-wrap justify-content-center border borderDefault rounded btn-all">
+
+        <div class="interact-btn">
+          <button data-axie="axieX" class="axie buttonSecundaryMod button-marg buttonKey" style="color: #4afdff;">Eje
+            X</button>
+          <button data-axie="axieY" class="axie buttonSecundaryMod button-marg buttonKey" style="color: #6efc6e;">Eje
+            Y</button>
+          <button data-axie="axieB" class="axie buttonSecundaryMod button-marg buttonKey" style="color: #ff5132;">
+            Bisectriz </button>
+        </div>
+        <div class="d-flex align-items-center">
+          <input type="text" name="" id="inpAxie" style="height: 80%; width: 100px; margin-left: 2px;">
+          <button class="reset button-marg buttonSecundary buttonKey"></button>
+          <button class="check button-marg buttonPrimary buttonKey"></button>
+        </div>
+      </div><!-- -->
+    </div>
+  </template>
+
+  <!-- Librerías -->
+  <script type="text/javascript" src="http://localhost:3002/gateway/file/MG/LIB/library/mathLive"></script>
+  <script type="text/javascript" src="http://localhost:3002/gateway/file/MG/LIB/library/jsxgraphcore"></script>
+
+  <!-- Motores -->
+  <script src="http://localhost:3002/gateway/file/MG/ENG/genericEngines/mathKeyboard"></script>
+
+  <script src="http://localhost:3002/gateway/file/MG/ENG/genericEngines/mod_G"></script>
+  <script src="http://localhost:3002/gateway/file/MG/ENG/cap_2/symmetric"></script>
+  <script src="http://localhost:3002/gateway/file/MG/ENG/genericEngines/progressEngine"></script>
+
+  <!-- definicion -->
+  <script src="http://localhost:3002/gateway/file/MG/DEF/cap_2/pag_6"></script>
+</body>
+
+</html>

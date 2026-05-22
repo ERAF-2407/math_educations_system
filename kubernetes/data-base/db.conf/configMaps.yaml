@@ -1,0 +1,11 @@
+### ConfigMaps ###
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-credentials
+  namespace: fragata
+data:
+  MONGO_INITDB_ROOT_USERNAME: "userExample"
+  MONGO_INITDB_ROOT_PASSWORD: "examplex321"
+

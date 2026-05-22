@@ -1,0 +1,82 @@
+rs.initiate({
+  _id: "rs0",
+  members: [
+    { _id: 0, host: "mongodb-async-0.mongodb-async.fragata.svc.cluster.local:27017" },
+    { _id: 1, host: "mongodb-async-1.mongodb-async.fragata.svc.cluster.local:27017" },
+    { _id: 2, host: "mongodb-async-2.mongodb-async.fragata.svc.cluster.local:27017" }
+  ]
+})
+
+cfg = rs.conf()
+cfg.members[0].host = "38.242.213.159:32019"
+cfg.members[1].host = "38.242.213.159:32119"
+cfg.members[2].host = "38.242.213.159:32219"
+rs.reconfig(cfg)
+
+cfg = rs.conf()
+cfg.members[0].host = "mongodb-async-0.mongodb-async.fragata.svc.cluster.local:27017”
+cfg.members[1].host = "mongodb-async-1.mongodb-async.fragata.svc.cluster.local:27017”
+cfg.members[2].host = "mongodb-async-2.mongodb-async.fragata.svc.cluster.local:27017”
+rs.reconfig(cfg)
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@38.242.213.159:32019,38.242.213.159:32119,38.242.213.159:32219/?replicaSet=rs0&authSource=admin&readPreference=primary
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongodb-async-0.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-1.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-2.mongodb-async.fragata.svc.cluster.local:27017/?replicaSet=rs0
+######################################
+
+rs.initiate({
+  _id: "rs0",
+  members: [
+    { _id: 0, host: "mongodb-courses-0.mongodb-courses.fragata.svc.cluster.local:27017" },
+    { _id: 1, host: "mongodb-courses-1.mongodb-courses.fragata.svc.cluster.local:27017" },
+    { _id: 2, host: "mongodb-courses-2.mongodb-courses.fragata.svc.cluster.local:27017" }
+  ]
+})
+
+
+cfg = rs.conf()
+cfg.members[0].host = "38.242.213.159:32021"
+cfg.members[1].host = "38.242.213.159:32121"
+cfg.members[2].host = "38.242.213.159:32221"
+rs.reconfig(cfg)
+
+cfg = rs.conf()
+cfg.members[0].host = "mongodb-courses-0.mongodb-courses.fragata.svc.cluster.local:27017”
+cfg.members[1].host = "mongodb-courses-1.mongodb-courses.fragata.svc.cluster.local:27017”
+cfg.members[2].host = "mongodb-courses-2.mongodb-courses.fragata.svc.cluster.local:27017”
+rs.reconfig(cfg)
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@38.242.213.159:32021,38.242.213.159:32121,38.242.213.159:32221/?replicaSet=rs0&authSource=admin&readPreference=primary
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongodb-courses-0.mongodb-courses.fragata.svc.cluster.local:27017,mongodb-courses-1.mongodb-courses.fragata.svc.cluster.local:27017,mongodb-courses-2.mongodb-courses.fragata.svc.cluster.local:27017/?replicaSet=rs0
+
+
+######################################
+
+rs.initiate({
+  _id: "rs0",
+  members: [
+    { _id: 0, host: "mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017" },
+    { _id: 1, host: "mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017" },
+    { _id: 2, host: "mongodb-users-2.mongodb-users.fragata.svc.cluster.local:27017" }
+  ]
+})
+
+
+cfg = rs.conf()
+cfg.members[0].host = "38.242.213.159:32020"
+cfg.members[1].host = "38.242.213.159:32120"
+cfg.members[2].host = "38.242.213.159:32220"
+rs.reconfig(cfg)
+
+cfg = rs.conf()
+cfg.members[0].host = "mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017”
+cfg.members[1].host = "mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017”
+cfg.members[2].host = "mongodb-users-2.mongodb-users.fragata.svc.cluster.local:27017”
+rs.reconfig(cfg)
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@38.242.213.159:32020,38.242.213.159:32120,38.242.213.159:32220/?replicaSet=rs0&authSource=admin&readPreference=primary
+
+mongodb://fragata:NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk@mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-2.mongodb-users.fragata.svc.cluster.local:27017/?replicaSet=rs0
+
+######################################

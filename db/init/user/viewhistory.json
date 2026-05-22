@@ -1,0 +1,57 @@
+[
+  {
+    $addFields: {
+      executorUserIdObj: {
+        $toObjectId: "$executorUserId"
+      },
+      targetIdObj: {
+        $toObjectId: "$targetId"
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "users",
+      localField: "executorUserIdObj",
+      foreignField: "_id",
+      as: "executorUser"
+    }
+  },
+  {
+    $lookup: {
+      from: "users",
+      localField: "targetIdObj",
+      foreignField: "_id",
+      as: "targetUser"
+    }
+  },
+  {
+    $project: {
+      _id: 1,
+      code: 1,
+      activityHistory: 1,
+      executorUserId: 1,
+      targetId: 1,
+      date: {
+        $dateToString: {
+          format: "%d/%m/%Y - %H:%M",
+          date: {
+            $toDate: "$date"
+          }
+        }
+      },
+      executorUserEmail: {
+        $arrayElemAt: [
+          "$executorUser.email",
+          0
+        ]
+      },
+      targetEmail: {
+        $arrayElemAt: [
+          "$targetUser.email",
+          0
+        ]
+      }
+    }
+  }
+]

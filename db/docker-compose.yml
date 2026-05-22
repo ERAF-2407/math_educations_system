@@ -1,0 +1,152 @@
+################################## info ########################################
+#run modes
+#sudo docker compose --profile dev up --build
+#sudo docker compose --profile prod up --build
+#red
+#sudo docker network create --subnet=172.28.0.0/24 fragataTest
+networks:
+  fragataTest:
+    external: true
+
+x-env_mongo_credentials: &env_mongo_credentials
+  MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-userExample}
+  MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-examplex321}
+
+x-env_minio_credentials: &env_minio_credentials
+  MINIO_ROOT_USER: ${MINIO_ROOT_USER:-userExample}
+  MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-ziboYdHe1XlSW6SMQjPUERpVzDu1UHBKXx13XJWu}
+
+services:
+  ########################## redis gateway ########################
+  redis:
+    profiles:
+      - dev
+      - prod
+    container_name: redis
+    image: redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis:/data
+    networks:
+      - fragataTest
+
+  mongo_utils:
+    container_name: mongo_utils
+    image: mongo:6.0.8
+    profiles:
+      - dev
+      - prod
+    volumes:
+      - ../DBvolumes/mongo_utils:/data/db
+      - ./init/utils:/docker-entrypoint-initdb.d # Monta el directorio init
+    ports:
+      - "${MONGO_UTILS_PORT:-27018}:27017"
+    environment:
+      <<:
+        - *env_mongo_credentials
+
+    networks:
+      - fragataTest
+
+  mongo_async:
+    profiles:
+      - dev
+      - prod
+    container_name: mongo_async
+    image: mongo:6.0.8
+    volumes:
+      - ../DBvolumes/mongo_async:/data/db
+      - ./init/async:/docker-entrypoint-initdb.d # Monta el directorio init
+    ports:
+      - "${MONGO_ASYNC_PORT:-27019}:27017"
+    environment:
+      <<:
+        - *env_mongo_credentials
+
+    networks:
+      - fragataTest
+
+  mongo_users:
+    profiles:
+      - dev
+      - prod
+    container_name: mongo_users
+    image: mongo:6.0.8
+    volumes:
+      - ../DBvolumes/mongo_users:/data/db
+      - ./init/user:/docker-entrypoint-initdb.d # Monta el directorio init
+    ports:
+      - "${MONGO_USER_PORT:-27020}:27017"
+    environment:
+      <<:
+        - *env_mongo_credentials
+
+    networks:
+      - fragataTest
+
+  mongo_courses:
+    profiles:
+      - dev
+      - prod
+    container_name: mongo_courses
+    image: mongo:6.0.8
+    volumes:
+      - ../DBvolumes/mongo_courses:/data/db
+      - ./init/courses:/docker-entrypoint-initdb.d # Monta el directorio init
+    ports:
+      - "${MONGO_COURSE_PORT:-27021}:27017"
+    environment:
+      <<:
+        - *env_mongo_credentials
+
+    networks:
+      - fragataTest
+  mongo_notifications:
+    profiles:
+      - dev
+      - prod
+    container_name: mongo_notifications
+    image: mongo:6.0.8
+    volumes:
+      - ../DBvolumes/mongo_notifications:/data/db
+      - ./init/notifications:/docker-entrypoint-initdb.d # Monta el directorio init
+    ports:
+      - "${MONGO_NOTIFICATIONS_PORT:-27022}:27017"
+    environment:
+      <<:
+        - *env_mongo_credentials
+
+    networks:
+      - fragataTest
+  ######################## Minios ########################
+  minio:
+    container_name: minio
+    hostname: minio
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      <<:
+        - *env_minio_credentials
+    ports:
+      - "${MINIO_SERVICE_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+     - ../DBvolumes/minio_data:/data
+    networks:
+      - fragataTest
+  # createbuckets:
+  #   image: minio/mc
+  #   depends_on:
+  #     - minio
+  #   environment:
+  #     MINIO_ROOT_USER: minioadmin
+  #     MINIO_ROOT_PASSWORD: minioadmin
+  #   volumes:
+  #     - ./init/minio/init-minio.sh:/init-minio.sh
+  #   entrypoint: /bin/sh -c ./init-minio.sh
+  #   networks:
+  #     fragataTest:
+
+volumes:
+  redis:

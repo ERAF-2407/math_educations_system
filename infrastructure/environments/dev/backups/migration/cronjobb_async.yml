@@ -1,0 +1,65 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: backup-migration-async
+  namespace: fragata
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      containers:
+        - name: backup
+          image: alpine:latest
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+
+              echo "🔧 Instalando herramientas..."
+              apk add --no-cache mongodb-tools zip coreutils tzdata
+
+              DATE=$(date +%y%m%d)
+              DUMPDIR="/backup/migration_fragata_async_$DATE"
+              ZIPFILE="/backup/migration_fragata_async_$DATE.zip"
+
+              echo "📦 Ejecutando mongodump..."
+              mongodump \
+                --host=mongo-async.fragata.svc.cluster.local \
+                --port=27019 \
+                --username="$MONGO_USERNAME" \
+                --password="$MONGO_PASSWORD" \
+                --authenticationDatabase=admin \
+                --db=Fragata_Sync \
+                --out="$DUMPDIR"
+
+              EXIT_CODE=$?
+              if [ $EXIT_CODE -ne 0 ]; then
+                echo "❌ mongodump falló con código $EXIT_CODE"
+                exit $EXIT_CODE
+              fi
+
+              echo "📦 Comprimiendo backup..."
+              cd /backup && zip -r "$ZIPFILE" "migration_fragata_async_$DATE"
+
+              echo "✅ Backup guardado en $ZIPFILE (en el nodo)"
+          env:
+            - name: MONGO_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-backup-secret
+                  key: username
+            - name: MONGO_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-backup-secret
+                  key: password
+          volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+      restartPolicy: Never
+      volumes:
+        - name: backup-storage
+          hostPath:
+            path: /var/backups/mongo-async   # Ruta en el nodo host
+            type: DirectoryOrCreate

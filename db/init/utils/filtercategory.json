@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Nivel Educativo",
+    "options": ["Educacion Superior", "Educacion Media", "Visitante"],
+    "category": "educationLevel"
+  },
+  {
+    "title": "Genero",
+    "options": ["Masculino", "Femenino", "Otros"],
+    "category": "gender"
+  },
+  {
+    "title": "Verificado",
+    "options": ["Verificado", "No Verificado"],
+    "category": "verify"
+  },
+  {
+    "title": "Estatus",
+    "options": ["Activo", "Inactivo"],
+    "category": "status"
+  }
+]

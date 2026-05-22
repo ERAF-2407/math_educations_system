@@ -1,0 +1,939 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: fragata
+data:
+
+### MONGO-UTILS ###:
+  MS_UTILS_DB: "Fragata_Utils"
+  MS_UTILS_COLLECTION_CATEGORY: "Categorias"
+  MS_UTILS_COLLECTION_INSTITUTIONS: "Instituciones"
+  MS_UTILS_COLLECTION_QUESTIONS: "Security_questions"
+
+### MONGO-SYNC ###
+  MS_SYNC_DB: "Fragata_Sync"
+  MS_SYNC_COLLECTION: "P20241"
+  MS_SYNC_INDEXFIELD: "idCurse"
+  MS_SYNC_HASHBODY_COLLECTION: "collectionHashBody"
+
+### MONGO-USER ###
+  MS_USERS_DB: "Fragata_Users"
+  MS_USERS_COLLECTION: "users"
+
+### MONGO-COURSES ###
+  MS_COURSES_COLLECTION: "Fragata_Courses"
+  MS_COURSES_INDEXFIELD: "idCurse"
+  MS_COURSES_DB: "Fragata_Courses"
+  MS_COURSES_COLLECTION_GENERAL: "Courses_general"
+  MS_COURSES_COLLECTION_AVAILABLE: "Courses_available"
+  MS_COURSES_COLLECTION_EXAMS: "Exams_available"
+
+
+### ENV-APIGATEWAY ###
+  MS_PORT_GATEWAY: "3002"
+
+### ENV-MG ###
+  MS_MG_HOST: "ms-mg"
+  MS_MG_PORT: "3010"
+
+### ENV-NV ###
+  MS_NV_PORT: "3011"
+  MS_NV_HOST: "ms-nv"
+
+### ENV-UTILS ###
+  MS_UTILS_PORT: "3040"
+  MS_UTILS_HOST: "ms-utils"
+
+### ENV-REDIS ###
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+### ENV-COURSES ###
+  MS_COURSES_HOST: "fragata-courses"
+  MS_COURSES_PORT: "3050"
+
+### ENV-SYNC ###
+  MS_SYNC_PORT: "3020"
+  MS_SYNC_HOST:
+
+### RABBITMQ ###
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activities"
+  RABBITMQ_EXCHANGE_EVALUATIONS: "evaluations"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="
+  RABBITMQ_COLLECTION_MESSAGES: "Messages_rabbitmq"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-backend
+  namespace: fragata
+type: Opaque
+data:
+  MS_COURSES: aHR0cDovLzEwLjQyLjAuMTozMDUw # "http://10.42.0.1:3050"
+  MS_UTILS_MONGODB_URI: bW9uZ29kYjovL3VzZXJFeGFtcGxlOmV4YW1wbGV4MzIxQDEwLjQyLjAuMToyNzAxOC8= # "mongodb://userExample:examplex321@10.42.0.1:27018/"
+  MS_SYNC_MONGODB_URI: bW9uZ29kYjovL3VzZXJFeGFtcGxlOmV4YW1wbGV4MzIxQDEwLjQyLjAuMToyNzAxOS8= #"mongodb://userExample:examplex321@10.42.0.1:27019/"
+  MS_USERS_MONGODB_URI: bW9uZ29kYjovL3VzZXJFeGFtcGxlOmV4YW1wbGV4MzIxQDEwLjQyLjAuMToyNzAyMC8= # "mongodb://userExample:examplex321@10.42.0.1:27020/"
+  MS_COURSES_MONGODB_URI: bW9uZ29kYjovL3VzZXJFeGFtcGxlOmV4YW1wbGV4MzIxQDEwLjQyLjAuMToyNzAyMS8= #"mongodb://userExample:examplex321@10.42.0.1:27011/"
+  RABBITMQ_DEFAULT_USER: YWRtaW4= # "admin" en base64
+  RABBITMQ_DEFAULT_PASS: MTIzNDU2 # "123456" en base64
+  RABBITMQ_URL: YW1xcDovL2FkbWluOjEyMzQ1NkByYWJiaXRtcQ== # "amqp://admin:123456@rabbitmq"
+  WEB_HOST: MTAuNDIuMC4xOjMwMDU= #"10.42.0.1:3005"
+  MS_GATEWAY_HOST: MTAuNDIuMC4xOjMwMDI= #"10.42.0.1:3002"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apigateway
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apigateway
+  template:
+    metadata:
+      labels:
+        app: apigateway
+    spec:
+      containers:
+        - name: api-gateway  # Cambiado
+          image: localhost:5000/backend-apigateway_prod
+          ports:
+            - containerPort: 3002
+          env:
+            - name: MS_PORT_GATEWAY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_PORT_GATEWAY
+          # --- Microservicios --- #
+            - name: MS_MG_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_MG_HOST
+            - name: MS_MG_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_MG_PORT
+            - name: MS_NV_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_HOST
+            - name: MS_NV_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_PORT
+            - name: MS_UTILS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_PORT
+            - name: MS_UTILS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_HOST
+        # --- base de datos cache REDIS --- #
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: REDIS_PORT
+        # --- Rabbit --- #
+            - name: RABBITMQ_URL
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: RABBITMQ_URL
+            - name: RABBITMQ_EXCHANGE_ENROLLMENTS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ENROLLMENTS
+            - name: RABBITMQ_EXCHANGE_INTERACTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_INTERACTIONS
+            - name: RABBITMQ_EXCHANGE_ACTIVITYS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ACTIVITYS
+            - name: RABBITMQ_EXCHANGE_EVALUATIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_EVALUATIONS
+            - name: RABBITMQ_ROUTING_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_ROUTING_KEY
+            - name: RABBITMQ_COLLECTION_MESSAGES
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_COLLECTION_MESSAGES
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-mg
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-mg
+  template:
+    metadata:
+      labels:
+        app: ms-mg
+    spec:
+      containers:
+        - name: ms-mg  # Cambiado
+          image: localhost:5000/backend-ms_mg_prod
+          ports:
+            - containerPort: 3010
+          env:
+            - name: MS_MG_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_MG_HOST
+            - name: MS_MG_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_MG_PORT
+            - name: MS_COURSES
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_COURSES
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-nv
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-nv
+  template:
+    metadata:
+      labels:
+        app: ms-nv
+    spec:
+      containers:
+        - name: ms-nv  # Cambiado
+          image: localhost:5000/backend-ms_nv_prod
+          ports:
+            - containerPort: 3011
+          env:
+            - name: MS_NV_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_HOST
+            - name: MS_NV_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_PORT
+            - name: MS_COURSES
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_COURSES
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-utils
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-utils
+  template:
+    metadata:
+      labels:
+        app: ms-utils
+    spec:
+      containers:
+        - name: ms-utils  # Cambiado
+          image: localhost:5000/backend-ms_utils_prod
+          ports:
+            - containerPort: 3040
+          env:
+            - name: MS_UTILS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_PORT
+            - name: MS_UTILS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_HOST
+
+            - name: MS_UTILS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_DB
+            - name: MS_UTILS_COLLECTION_CATEGORY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_CATEGORY
+            - name: MS_UTILS_COLLECTION_INSTITUTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_INSTITUTIONS
+            - name: MS_UTILS_COLLECTION_QUESTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_QUESTIONS
+            - name: MS_UTILS_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_UTILS_MONGODB_URI
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fragata-courses
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fragata-courses
+  template:
+    metadata:
+      labels:
+        app: fragata-courses
+    spec:
+      containers:
+        - name: fragata-courses  # Cambiado
+          image: localhost:5000/backend-fragata_courses_prod
+          ports:
+            - containerPort: 3050
+          env:
+### env-courses ###
+            - name: MS_COURSES_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_HOST
+            - name: MS_COURSES_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_PORT
+#### mongo-user ###
+            - name: MS_COURSES_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION
+            - name: MS_COURSES_INDEXFIELD
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_INDEXFIELD
+            - name: MS_COURSES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_DB
+            - name: MS_COURSES_COLLECTION_GENERAL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_GENERAL
+            - name: MS_COURSES_COLLECTION_AVAILABLE
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_AVAILABLE
+            - name: MS_COURSES_COLLECTION_EXAMS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_EXAMS
+            - name: MS_COURSES_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_COURSES_MONGODB_URI
+### mongo-sync ####
+            - name: MS_SYNC_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_SYNC_MONGODB_URI
+            - name: MS_SYNC_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_DB
+            - name: MS_SYNC_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_COLLECTION
+            - name: MS_SYNC_INDEXFIELD
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_INDEXFIELD
+            - name: MS_SYNC_HASHBODY_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_HASHBODY_COLLECTION
+### mongo-user ###
+            - name: MS_USERS_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_USERS_MONGODB_URI
+            - name: MS_USERS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_USERS_DB
+            - name: MS_USERS_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_COLLECTION
+### mongo-utils ####
+            - name: MS_UTILS_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_UTILS_MONGODB_URI
+            - name: MS_UTILS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_DB
+            - name: MS_UTILS_COLLECTION_CATEGORY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_CATEGORY
+            - name: MS_UTILS_COLLECTION_INSTITUTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_INSTITUTIONS
+            - name: MS_UTILS_COLLECTION_QUESTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_COLLECTION_QUESTIONS
+### rabitmq ####
+            - name: RABBITMQ_URL
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: RABBITMQ_URL
+            - name: RABBITMQ_EXCHANGE_ENROLLMENTS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ENROLLMENTS
+            - name: RABBITMQ_EXCHANGE_INTERACTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_INTERACTIONS
+            - name: RABBITMQ_EXCHANGE_ACTIVITYS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ACTIVITYS
+            - name: RABBITMQ_EXCHANGE_EVALUATIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_EVALUATIONS
+            - name: RABBITMQ_ROUTING_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_ROUTING_KEY
+            - name: RABBITMQ_COLLECTION_MESSAGES
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_COLLECTION_MESSAGES
+
+
+
+
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fragata-async
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fragata-async
+  template:
+    metadata:
+      labels:
+        app: fragata-async
+    spec:
+      containers:
+        - name: ms-sync  # Cambiado
+          image: localhost:5000/backend-fragata_async_prod
+          ports:
+            - containerPort: 3020
+          env:
+            - name: MS_SYNC_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_HOST
+            - name: MS_SYNC_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_PORT
+
+            - name: MS_USERS_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_USERS_MONGODB_URI
+            - name: MS_USERS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_USERS_DB
+            - name: MS_USERS_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_COLLECTION
+
+            - name: MS_SYNC_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_SYNC_MONGODB_URI
+            - name: MS_SYNC_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_DB
+            - name: MS_SYNC_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_COLLECTION
+            - name: MS_SYNC_INDEXFIELD
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_INDEXFIELD
+            - name: MS_SYNC_HASHBODY_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_HASHBODY_COLLECTION
+
+            - name: MS_COURSES_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION
+            - name: MS_COURSES_INDEXFIELD
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_INDEXFIELD
+            - name: MS_COURSES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_DB
+            - name: MS_COURSES_COLLECTION_GENERAL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_GENERAL
+            - name: MS_COURSES_COLLECTION_AVAILABLE
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_AVAILABLE
+            - name: MS_COURSES_COLLECTION_EXAMS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_COLLECTION_EXAMS
+            - name: MS_COURSES_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_COURSES_MONGODB_URI
+
+        # --- Rabbit --- #
+            - name: RABBITMQ_URL
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: RABBITMQ_URL
+            - name: RABBITMQ_EXCHANGE_ENROLLMENTS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ENROLLMENTS
+            - name: RABBITMQ_EXCHANGE_INTERACTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_INTERACTIONS
+            - name: RABBITMQ_EXCHANGE_ACTIVITYS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_ACTIVITYS
+            - name: RABBITMQ_EXCHANGE_EVALUATIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_EXCHANGE_EVALUATIONS
+            - name: RABBITMQ_ROUTING_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_ROUTING_KEY
+            - name: RABBITMQ_COLLECTION_MESSAGES
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: RABBITMQ_COLLECTION_MESSAGES
+
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apigateway
+  namespace: fragata
+spec:
+  selector:
+    app: apigateway
+  ports:
+    - protocol: TCP
+      port: 3002
+      targetPort: 3002
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-mg
+  namespace: fragata
+spec:
+  selector:
+    app: ms-mg
+  ports:
+    - protocol: TCP
+      port: 3010
+      targetPort: 3010
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-nv
+  namespace: fragata
+spec:
+  selector:
+    app: ms-nv
+  ports:
+    - protocol: TCP
+      port: 3011
+      targetPort: 3011
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-utils
+  namespace: fragata
+spec:
+  selector:
+    app: ms-utils
+  ports:
+    - protocol: TCP
+      port: 3040
+      targetPort: 3040
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-courses
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-courses
+  ports:
+    - protocol: TCP
+      port: 3050
+      targetPort: 3050
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-async
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-async
+  ports:
+    - protocol: TCP
+      port: 3020
+      targetPort: 3020
+  type: ClusterIP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:3-management
+          ports:
+            - containerPort: 5672
+            - containerPort: 15672
+          env:
+            - name: RABBITMQ_DEFAULT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: RABBITMQ_DEFAULT_USER
+            - name: RABBITMQ_DEFAULT_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: RABBITMQ_DEFAULT_PASS
+          volumeMounts:
+            - name: rabbitmq-storage
+              mountPath: /var/lib/rabbitmq
+      volumes:
+        - name: rabbitmq-storage
+          persistentVolumeClaim:
+            claimName: rabbitmq-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: fragata
+spec:
+  ports:
+    - name: amqp  # Nombre del puerto
+      port: 5672
+      targetPort: 5672
+      protocol: TCP
+    - name: management  # Nombre del puerto
+      port: 15672
+      targetPort: 15672
+      protocol: TCP
+  selector:
+    app: rabbitmq
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: rabbitmq-pv
+  namespace: fragata
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /home/earnaude/fragata2/DBvolumes/rabbitmq
+  storageClassName: local-path
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rabbitmq-pvc
+  namespace: fragata
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: local-path
+
+
+### NGINX ###
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  namespace: fragata
+spec:
+  replicas: 1  # Aumentar el número de réplicas para alta disponibilidad
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: localhost:5000/backend-nginx:latest  # Especificar la etiqueta de la imagen
+          ports:
+            - containerPort: 8080
+          env:
+            - name: WEB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: WEB_HOST
+            - name: MS_GATEWAY_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: secret-backend
+                  key: MS_GATEWAY_HOST
+            - name: SOME_ENV_VAR
+          resources:  # Definir recursos para el contenedor
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          volumeMounts:
+            - name: nginx-config-volume
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+      volumes:
+        - name: nginx-config-volume
+          configMap:
+            name: nginx-config
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+  namespace: fragata
+spec:
+  type: NodePort  # Usar LoadBalancer para acceso externo en producción
+  ports:
+    - port: 80  # Cambiar el puerto del servicio a 80 para acceso estándar
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: nginx
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: fragata
+data:
+  nginx.conf: |
+    upstream webfragata {
+        server ${WEB_HOST};
+    }
+
+    upstream gateway {
+        server ${MS_GATEWAY_HOST};
+    }
+
+    server {
+        listen 8080;
+        resolver 127.0.0.11 valid=5s;
+        include /etc/nginx/mime.types;
+
+        location / {
+            proxy_pass http://webfragata;
+            proxy_set_header Host $host;  # Añadir encabezados para mantener la información del cliente
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+
+        location /gateway {
+            proxy_pass http://gateway;
+            proxy_set_header Host $host;  # Añadir encabezados para mantener la información del cliente
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }

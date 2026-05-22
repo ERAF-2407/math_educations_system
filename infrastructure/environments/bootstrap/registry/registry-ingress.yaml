@@ -1,0 +1,35 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: registry-route
+  namespace: registry
+spec:
+  entryPoints:
+    - websecure
+  routes:
+  - match: Host(`registry.fragata.com.ve`) && PathPrefix(`/v2`)
+    kind: Rule
+    services:
+    - name: docker-registry
+      port: 5000
+    middlewares:
+      - name: cors-middleware
+        namespace: registry
+      - name: registry-cors-headers
+        namespace: registry
+      - name: registry-nobuffer
+        namespace: registry
+  - match: Host(`registry.fragata.com.ve`) && PathPrefix(`/`)
+    kind: Rule
+    services:
+    - name: docker-registry
+      port: 5000
+    middlewares:
+      - name: cors-middleware
+        namespace: registry
+      - name: registry-cors-headers
+        namespace: registry
+      - name: registry-nobuffer
+        namespace: registry
+  tls:
+    secretName: registry-tls-secret

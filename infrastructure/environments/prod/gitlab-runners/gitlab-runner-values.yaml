@@ -1,0 +1,36 @@
+gitlabUrl: "https://gitlab.alcaravan.com.ve/"
+runnerRegistrationToken: "8uZ4iqUBfY36J4x5uByV"
+
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
+  name: gitlab-runner
+
+tolerations:
+  - key: env
+    operator: Equal
+    value: prod
+    effect: NoSchedule
+
+runners:
+  image: "ubuntu:22.04"
+  tags: "fragata"
+  privileged: true
+  locked: false
+  runUntagged: true
+  config: |
+    [[runners]]
+      name = "gitlab-runner-k3s"
+      url = "https://gitlab.alcaravan.com.ve/"
+      token = "<GITLAB_RUNNER_TOKEN>"
+      executor = "kubernetes"
+      shell = "bash"
+      [runners.kubernetes]
+        image = "ubuntu:22.04"
+        namespace = "gitlab-runner"
+        privileged = true
+        pull_policy = "if-not-present"
+      [runners.cache]
+        Type = "emptyDir"

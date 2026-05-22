@@ -1,0 +1,13 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: registry-cors-headers
+  namespace: registry
+spec:
+  headers:
+    customResponseHeaders:
+      Access-Control-Allow-Credentials: "true"
+      Access-Control-Allow-Origin: "https://hub.fragata.com.ve"
+      Access-Control-Allow-Methods: "GET, POST, PUT, DELETE, OPTIONS, PATCH, HEAD"
+      Access-Control-Allow-Headers: "Authorization, Content-Type, Accept, Range, Docker-Distribution-Api-Version"
+      Vary: "Origin"

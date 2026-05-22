@@ -1,0 +1,106 @@
+[
+  {
+    "code": "userDetail",
+    "READ": ["user", "admin"],
+    "UPDATE": [],
+    "CREATE": [],
+    "DELETE": [],
+    "disabled": false
+  },
+  {
+    "code": "listOfUsers",
+    "READ": ["coordinator", "teacher"],
+    "UPDATE": ["coordinator", "teacher"],
+    "CREATE": [],
+    "DELETE": [],
+    "disabled": false
+  },
+  {
+    "code": "viewAllPage",
+    "READ": ["helper", "admin"],
+    "UPDATE": [],
+    "CREATE": [],
+    "DELETE": [],
+    "disabled": false
+  },
+  {
+    "code": "adminList",
+    "READ": ["admin"],
+    "UPDATE": ["admin"],
+    "CREATE": ["admin"],
+    "DELETE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "permissionsList",
+    "READ": ["admin"],
+    "UPDATE": ["admin"],
+    "CREATE": ["admin"],
+    "DELETE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "consoleViewer",
+    "READ": ["admin"],
+    "CREATE": [],
+    "DELETE": [],
+    "UPDATE": [],
+    "disabled": false
+  },
+  {
+    "code": "Educacion_media",
+    "READ": ["admin"],
+    "CREATE": ["admin"],
+    "DELETE": ["admin"],
+    "UPDATE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "userList",
+    "READ": ["admin"],
+    "CREATE": [],
+    "DELETE": [],
+    "UPDATE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "Visitante",
+    "READ": ["admin"],
+    "CREATE": ["admin"],
+    "DELETE": ["admin"],
+    "UPDATE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "unableCourse",
+    "READ": ["admin", "user"],
+    "CREATE": [],
+    "DELETE": [],
+    "UPDATE": [],
+    "disabled": false
+  },
+  {
+    "code": "Educacion_superior",
+    "READ": ["admin"],
+    "CREATE": ["admin"],
+    "DELETE": ["admin"],
+    "UPDATE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "evaluations",
+    "READ": ["admin"],
+    "CREATE": [],
+    "DELETE": ["admin"],
+    "UPDATE": ["admin"],
+    "disabled": false
+  },
+  {
+    "code": "allEvaluations",
+    "READ": ["admin"],
+    "CREATE": [],
+    "DELETE": ["admin"],
+    "UPDATE": [],
+    "disabled": false
+  }
+]

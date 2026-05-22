@@ -1,0 +1,62 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: backup-migration-async
+  namespace: fragata
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    spec:
+      containers:
+        - name: backup
+          image: alpine:latest
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+
+              echo "🔧 Instalando herramientas..."
+              apk add --no-cache mongodb-tools zip coreutils tzdata
+
+              DATE=$(date +%y%m%d)
+              DUMPDIR="/backup/migration_fragata_async_$DATE"
+              ZIPFILE="/backup/migration_fragata_async_$DATE.zip"
+
+              echo "📦 Ejecutando mongodump..."
+              mongodump \
+                --uri="mongodb://$MONGO_USERNAME:$MONGO_PASSWORD@mongodb-async-0.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-1.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-2.mongodb-async.fragata.svc.cluster.local:27017/Fragata_Sync?replicaSet=rs0&authSource=admin" \
+                --out="$DUMPDIR"
+
+              EXIT_CODE=$?
+              if [ $EXIT_CODE -ne 0 ]; then
+                echo "❌ mongodump falló con código $EXIT_CODE"
+                exit $EXIT_CODE
+              fi
+
+              echo "📦 Comprimiendo backup..."
+              cd /backup && zip -r "$ZIPFILE" "migration_fragata_async_$DATE"
+
+              echo "✅ Backup guardado en $ZIPFILE (en el nodo)"
+          env:
+            - name: MONGO_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-backup-secret
+                  key: username
+            - name: MONGO_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongo-backup-secret
+                  key: password
+          volumeMounts:
+            - name: backup-storage
+              mountPath: /backup
+      restartPolicy: Never
+      volumes:
+        - name: backup-storage
+          hostPath:
+            path: /var/backups/
+            
+               # Ruta en el nodo host
+            type: DirectoryOrCreate

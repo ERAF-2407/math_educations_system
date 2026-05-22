@@ -1,0 +1,138 @@
+### Services ###
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: apigateway-svc
+  namespace: fragata
+spec:
+  selector:
+    app: apigateway
+  ports:
+    - port: 3002
+      targetPort: 3002
+      protocol: TCP
+#      nodePort: 30002
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-mg-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-mg
+  ports:
+    - port: 3010
+      targetPort: 3010
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-nv-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-nv
+  ports:
+    - port: 3011
+      targetPort: 3011
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-utils-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-utils
+  ports:
+    - port: 3040
+      targetPort: 3040
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-courses-svc
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-courses
+  ports:
+    - port: 3050
+      targetPort: 3050
+      protocol: TCP
+      nodePort: 30050
+  type: NodePort
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-async-svc
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-async
+  ports:
+    - port: 3020
+      targetPort: 3020
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-svc
+  namespace: fragata
+spec:
+  ports:
+    - port: 5672
+      targetPort: 5672
+  selector:
+    app: rabbitmq # Asignar un Selector mas Especifico
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-web-svc
+  namespace: fragata
+spec:
+  type: ClusterIP
+  ports:
+    - port: 15672
+      targetPort: 15672
+      protocol: TCP
+#      nodePort: 30072
+  selector:
+    app: rabbitmq # Asignar un Selector mas Especifico
+
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc
+  namespace: fragata
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+#      nodePort: 30080
+  selector:
+    app: nginx
+

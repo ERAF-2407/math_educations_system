@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: minios
+  namespace: fragata-dev
+spec:
+  serviceName: "minios"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minios
+  template:
+    metadata:
+      labels:
+        app: minios
+    spec:
+      containers:
+        - name: minios
+          image: minio/minio
+          imagePullPolicy: IfNotPresent
+          args:
+            - "server"
+            - "--console-address"
+            - ":9001"
+            - "/data"
+          ports:
+            - containerPort: 9000
+            - containerPort: 9001
+          envFrom:
+            - configMapRef:
+                name: mongo-credentials-prd
+          volumeMounts:
+            - name: minios-persistent-storage
+              mountPath: /data
+#          readinessProbe:
+#            httpGet:
+#              path: /minio/health/ready
+#              port: 9000
+#            initialDelaySeconds: 10
+#            periodSeconds: 5
+#          livenessProbe:
+#            httpGet:
+#              path: /minio/health/live
+#              port: 9000
+#            initialDelaySeconds: 10
+#            periodSeconds: 5
+  volumeClaimTemplates:
+    - metadata:
+        name: minios-persistent-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 10Gi

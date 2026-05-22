@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webcentral
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webcentral
+  template:
+    metadata:
+      labels:
+        app: webcentral
+    spec:
+      containers:
+        - name: webcentral
+          image: localhost:5000/front-webcentral_prod:v25
+          ports:
+            - containerPort: 3000
+          env:
+            - name: MS_MODE
+              value: "production"
+### Principales ###
+            - name: MS_PORT_WEB
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: MS_PORT_WEB
+            - name: JWT_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: JWT_SECRET
+            - name: AUTH_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: AUTH_SECRET
+### Next ###
+            - name: NEXT_PUBLIC_MODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_MODE_ENV
+            - name: NEXTAUTH_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXTAUTH_SECRET
+            - name: NEXTAUTH_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXTAUTH_URL
+            - name: NEXT_PUBLIC_MICROCOURSE
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_MICROCOURSE
+            - name: NEXT_PUBLIC_API_GATEWAY
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_API_GATEWAY
+            - name: NEXT_PUBLIC_SYNC
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_SYNC
+### Users ###
+            - name: USERS_MONGODB_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_MONGODB_URI
+            - name: USERS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_DB
+            - name: USERS_COLLECTION
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_COLLECTION
+            - name: USERS_TIME_SESSION
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_TIME_SESSION
+### Rabbitmq ###
+            - name: RABBITMQ_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: RABBITMQ_URL
+            - name: RABBITMQ_EXCHANGE_ENROLLMENTS
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: RABBITMQ_EXCHANGE_ENROLLMENTS
+            - name: RABBITMQ_EXCHANGE_INTERACTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: RABBITMQ_EXCHANGE_INTERACTIONS
+            - name: RABBITMQ_EXCHANGE_ACTIVITYS
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: RABBITMQ_EXCHANGE_ACTIVITYS
+            - name: RABBITMQ_ROUTING_KEY
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: RABBITMQ_ROUTING_KEY

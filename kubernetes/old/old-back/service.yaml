@@ -1,0 +1,134 @@
+### Services ###
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: apigateway-svc
+  namespace: fragata
+spec:
+  selector:
+    app: apigateway
+  ports:
+    - protocol: TCP
+      port: 3002
+      targetPort: 3002
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-mg-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-mg
+  ports:
+    - protocol: TCP
+      port: 3010
+      targetPort: 3010
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-nv-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-nv
+  ports:
+    - protocol: TCP
+      port: 3011
+      targetPort: 3011
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-utils-svc
+  namespace: fragata
+spec:
+  selector:
+    app: ms-utils
+  ports:
+    - protocol: TCP
+      port: 3040
+      targetPort: 3040
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-courses-svc
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-courses
+  ports:
+    - protocol: TCP
+      port: 3050
+      targetPort: 3050
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-async-svc
+  namespace: fragata
+spec:
+  selector:
+    app: fragata-async
+  ports:
+    - protocol: TCP
+      port: 3020
+      targetPort: 3020
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-svc
+  namespace: fragata
+spec:
+  ports:
+    - name: amqp
+      port: 5672
+      targetPort: 5672
+      protocol: TCP
+    - name: management
+      port: 15672
+      targetPort: 15672
+      protocol: TCP
+  selector:
+    app: rabbitmq
+  type: ClusterIP
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-svc
+  namespace: fragata
+spec:
+  type: NodePort
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080
+      protocol: TCP
+  selector:
+    app: nginx
+

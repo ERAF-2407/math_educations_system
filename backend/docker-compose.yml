@@ -1,0 +1,742 @@
+################################## info ########################################
+#run modes
+#sudo docker compose --profile dev up --build
+#sudo docker compose --profile prod up --build
+#red
+#sudo docker network create --subnet=172.28.0.0/24 fragataTest
+networks:
+  fragataTest:
+    external: true
+
+x-common-mongo-UTILS: &env-MONGO-UTILS
+  MS_UTILS_MONGODB_URI: ${MS_UTILS_MONGODB_URI:-mongodb://userExample:examplex321@mongo_utils:27017/}
+  MS_UTILS_DB: ${MS_UTILS_DB:-Fragata_Utils}
+  MS_UTILS_COLLECTION_CATEGORY: ${MS_UTILS_COLLECTION_CATEGORY:-Categorias}
+  MS_UTILS_COLLECTION_INSTITUTIONS: ${MS_UTILS_COLLECTION_INSTITUTIONS:-Instituciones}
+  MS_UTILS_COLLECTION_QUESTIONS: ${MS_UTILS_COLLECTION_QUESTIONS:-Security_questions}
+
+x-common-mongo-NOTIFICATIONS: &env-MONGO-NOTIFICATIONS
+  MS_NOTIFICATIONS_MONGODB_URI: ${MS_NOTIFICATIONS_MONGODB_URI:-mongodb://userExample:examplex321@mongo_notifications:27017/}
+  MS_NOTIFICATIONS_DB: ${MS_NOTIFICATIONS_DB:-Fragata_Notifications}
+  MS_NOTIFICATIONS_COLLECTION_EMAIL: ${MS_NOTIFICATIONS_COLLECTION_EMAIL:-Emails_templates}
+
+x-common-mongo-SYNC: &env-MONGO-SYNC
+  MS_SYNC_MONGODB_URI: ${MS_SYNC_MONGODB_URI:-mongodb://userExample:examplex321@mongo_async:27017/}
+  MS_SYNC_DB: ${MS_SYNC_DB:-Fragata_Sync}
+  MS_SYNC_COLLECTION: ${MS_SYNC_COLLECTION:-P20241}
+  MS_SYNC_INDEXFIELD: ${MS_SYNC_INDEXFIELD:-idCurse}
+  MS_SYNC_HASHBODY_COLLECTION: ${MS_SYNC_HASHBODY_COLLECTION:-Collection_hash_body}
+
+x-common-mongo-USER: &env-MONGO-USER
+  MS_USERS_MONGODB_URI: ${MS_USERS_MONGODB_URI:-mongodb://userExample:examplex321@mongo_users:27017/}
+  MS_USERS_DB: ${MS_USERS_DB:-Fragata_Users}
+  MS_USERS_COLLECTION: ${MS_USERS_COLLECTION:-users}
+  MS_USERS_COLLECTION_ACTIVITYS: ${MS_USERS_COLLECTION_ACTIVITYS:-Activity_history}
+
+x-common-mongo-COURSES: &env-MONGO-COURSES
+  MS_COURSES_MONGODB_URI: ${MS_COURSES_MONGODB_URI:-mongodb://userExample:examplex321@mongo_courses:27017/}
+  MS_COURSES_COLLECTION: ${MS_COURSES_COLLECTION:-Fragata_Courses}
+  MS_COURSES_INDEXFIELD: ${MS_COURSES_INDEXFIELD:-idCurse}
+  MS_COURSES_DB: ${MS_COURSES_DB:-Fragata_Courses}
+  MS_COURSES_COLLECTION_GENERAL: ${MS_COURSES_COLLECTION_GENERAL:-Courses_general}
+  MS_COURSES_COLLECTION_AVAILABLE: ${MS_COURSES_COLLECTION_AVAILABLE:-Courses_available}
+  MS_COURSES_COLLECTION_EXAMS: ${MS_COURSES_COLLECTION_EXAMS:-Exams_available}
+  MS_EXAMS_COLLECTION_GENERAL: ${MS_COURSES_COLLECTION_EXAMS:-Exams_available}
+  MS_COURSES_PORT: ${MS_COURSES_PORT:-3050}
+
+x-common-environment-apigateway: &env-apigateway
+  MS_GATEWAY_MODE: ${MS_GATEWAY_MODE:-dev}
+  MS_GATEWAY_PREFIX: ${MS_GATEWAY_PREFIX:-gateway}
+  MS_PORT_GATEWAY: ${MS_PORT_GATEWAY:-3002}
+
+x-common-environment-MG: &env-MG
+  MS_MG_PORT: ${MS_MG_PORT:-3010}
+  MS_MG_HOST: ${MS_MG_HOST:-ms_mg}
+
+x-common-environment-MG-2: &env-MG-2
+  MS_MG_2_PORT: ${MS_MG_2_PORT:-3014}
+  MS_MG_2_HOST: ${MS_MG_2_HOST:-ms_mg_2}
+
+x-common-environment-NV: &env-NV
+  MS_NV_PORT: ${MS_NV_PORT:-3011}
+  MS_NV_HOST: ${MS_NV_HOST:-ms-nv}
+
+x-common-environment-UTILS: &env-UTILS
+  MS_UTILS_PORT: ${MS_UTILS_PORT:-3040}
+  MS_UTILS_HOST: ${MS_UTILS_HOST:-ms_utils}
+  MS_UTILS_MODE: ${MS_UTILS_MODE:-dev}
+
+x-common-environment-REDIS: &env-REDIS
+  REDIS_HOST: ${REDIS_HOST:-redis}
+  REDIS_PORT: ${REDIS_PORT:-6379}
+
+x-common-environment-Courses: &env-Courses
+  MS_COURSES_PORT: ${MS_COURSES_PORT:-3050}
+  MS_COURSES_HOST: ${MS_COURSES_HOST:-ms_courses}
+  MS_COURSES_PREFIX: ${MS_COURSES_PREFIX:-mscourses}
+
+x-common-environment-Courses-Nest:
+  &env-COURSES-NEST #New Version microservice courses with NestJS
+  MS_COURSES_NEST_PORT: ${MS_COURSES_NEST_PORT:-3080}
+  MS_COURSES_NEST_HOST: ${MS_COURSES_NEST_HOST:-ms_courses_nest}
+  MS_COURSES_NEST_PREFIX: ${MS_COURSES_NEST_PREFIX:-mscoursesnest}
+  MS_COURSES_NEST_MODE: ${MS_COURSES_NEST_MODE:-dev}
+
+x-common-environment-Async: &env-SYNC
+  MS_SYNC_PORT: ${MS_SYNC_PORT:-3020}
+  MS_SYNC_HOST: ${MS_SYNC_HOST:-ms_sync}
+  MS_SYNC_PREFIX: ${MS_SYNC_PREFIX:-mssync}
+  MS_SYNC_MODE: ${MS_SYNC_NEST_MODE:-dev}
+
+x-common-environment-Videos: &env-Videos
+  MS_VIDEOS_PORT: ${MS_VIDEOS_PORT:-3070}
+  MS_VIDEOS_HOST: ${MS_VIDEOS_HOST:-ms_videos}
+
+x-common-environment-Nodemailer: &env-NODEMAILER
+  MAILER_HOST: ${MAILER_HOST:-smtp.gmail.com}
+  MAILER_PORT: ${MAILER_PORT:-587}
+  MAILER_USER: ${MAILER_USER:-matematica.alcaravan@gmail.com}
+  MAILER_PASSWORD: ${MAILER_PASSWORD:-wmew pudt jftd hpll}
+  MAILER_TITLE_FROM: ${MAILER_TITLE_FROM:-Fragata}
+
+x-common-environment-NOTIFICATIONS: &env-NOTIFICATIONS
+  MS_NOTIFICATIONS_PORT: ${MS_NOTIFICATIONS_PORT:-3060}
+  MS_NOTIFICATIONS_HOST: ${MS_NOTIFICATIONS_HOST:-ms_notifications}
+
+x-common-environment-MEDIA: &env-MEDIA
+  MS_MEDIA_PORT: ${MS_MEDIA_PORT:-3090}
+  MS_MEDIA_HOST: ${MS_MEDIA_HOST:-ms_media}
+
+x-common-Minios-credentials: &env-minios-credentials
+  MINIO_ENDPOINT: minio
+  MINIO_PORT: 9000
+  MINIO_ACCESS_KEY: userExample
+  MINIO_SECRET_KEY: ziboYdHe1XlSW6SMQjPUERpVzDu1UHBKXx13XJWu
+  MINIO_USE_SSL: false
+  MINIO_BUCKET_NAME: fragata-files
+
+x-common-environment-NOTIFICATIONSPUSH: &env-NOTIFICATIONSPUSH
+  FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-fragata-b315e}
+  FIREBASE_PRIVATE_KEY: ${FIREBASE_PRIVATE_KEY:------BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDXQLA6A9TfDm21\np6f+dg1IcHmdPNq3sczYYg/yPflCNI9DNJofLjq66y3WWjCWety+IZU+O5tN95pJ\nR2v6lx7R5XhWrvBb2Miy4pQ1iyd8f6cLxOgxOr77ntG+PpPiO9LQrMJzNWe4LjLd\nakcoKB0M/jorZfb7/OEaTmarSmGkEULrKVFIR1tOTk6fXDypcIqFo6vgxOH1SrPL\nIEocZdSzEGPBNPOe/sfJ0cZSG4mHc3RvsW0yfrwv5/XiD3dll5re6fTnm1QkP/pE\nmC0UZdj4tTtTiOS74YyybqsN2jPM9jr/Z6GBiDweHE0zS41mJxLiETFgMZ+F9xwn\nNZMqrh6dAgMBAAECggEADrZxtS1w3eQvFIUGowpvov1pGpm/u2GQRlQBkgWxZViR\nWD8er7Xptr//bJDSlF6GewpxmITbeytK5OpYU5MDvMYKASbI8AYzxaJeDgDabJSP\nFutZEZBZ4Hn9DRta4VJEeRXt3pEOa1ThDihG/9QqFCrGUBQSmyuwOSuVseyOGvgg\n8QMBr9YgZSA2G5BkV/CxHAsyOJDIpFvQj+eaQY0mJ7N+j1KHIm6h/wrvm18U9Uac\n9WDHWdHWrndgwTD1ismREt9zx8r+Sf/EItlmvdmA92bEWbtT7lRbG7g1Poi6h92o\n/OVEgK/NoQstvTgBayZxsYvr6F8MGHmSlUflvt9aMQKBgQD2umC+TiXwXeCCfQg2\nPOy/XsCnBslXOvMLmwKoj/nbVpfpjm8IjcOOklCAZC+U8WAq1kLMqxr4CTQxen7x\ngzK997TSQ5R/99+5nUHobUKfUVZ4P92EjdbdqaJD7RSwRcohgT8He/kxo6xA+yGn\nGqrjTT/HXhUl7kpwarqSHDoT9QKBgQDfV4FMNOtQEIpqc0e296vS4dVCajLLGS8d\nN5B2l5JAk+WWwT276+XKG9HuRgGnPiz9w0fH9MqFPbON90hb1kWq2AhvlAJd0VWH\ngxorqhEXQV+/a1rQhriQV0Zcg1OyhyH+Fik1IJn3isPIpXKV59MeaJPz5IKwMoK/\noe+O+J3fCQKBgQCYwsLdcUNaNLWp9UIdWtF2l3MOt0v3/162Q858kVAw9sdt6yti\nD2wSHRNMuzseq+hP/YM0d4hmJES1kdOBMys6pWDGguMx7EYQBYbmIqgKPnEcWOaN\niMiNS9dU2Thi/4LsBbsBpkee7WjcfuDSNtexjoW7qcvMRWK/gcVsa5+l9QKBgQCX\nMLiBqy1EtP3OlB2PGdiCWIiyfgvGe1TulWfBMFg8SSJZzJUK+uVCzVRu1YtW+Psi\nCik0jlzul9dOGoEsUkA1KCuFxQ9ZDVW196Umu+j38jRr87O1iA23AK3MAMcPCvWS\n+NOKeHhiH9jrojyQiC/d3POTXjSuLHNgYLI3+ct9aQKBgQCwoNnn09gMbmT7jCrG\ni2k3dGP1LERPvfM2xwFE5eNhidECyswGUBrh7JF/NgGM6lzyN6WDazSsRdunGmuO\nNxbCfKgmrtxhnzNMwUj9nL2M+xMqariYgzecZ7RdG+iMPPFhbSF7ans14ANlvq4V\n9AA01StAKckhrLCMDmwiw0Gshw==\n-----END PRIVATE KEY-----\n}
+  FIREBASE_CLIENT_EMAIL: ${FIREBASE_CLIENT_EMAIL:-firebase-adminsdk-grkby@fragata-b315e.iam.gserviceaccount.com}
+
+x-common-environment-RABBITMQ-CONFIG: &env-RABBITMQ-CONFIG
+  RABBITMQ_URL: ${RABBITMQ_URL:-amqp://admin:123456@rabbitmq}
+  RABBITMQ_EXCHANGE_ENROLLMENTS: ${RABBITMQ_EXCHANGE_ENROLLMENTS:-enrollments}
+  RABBITMQ_EXCHANGE_INTERACTIONS: ${RABBITMQ_EXCHANGE_INTERACTIONS:-interactions}
+  RABBITMQ_EXCHANGE_ACTIVITYS: ${RABBITMQ_EXCHANGE_ACTIVITYS:-activities}
+  RABBITMQ_EXCHANGE_EMAIL: ${RABBITMQ_EXCHANGE_SENDEMAIL:-email}
+
+  RABBITMQ_EXCHANGE_EVALUATIONS: ${RABBITMQ_EXCHANGE_EVALUATIONS:-evaluations}
+  RABBITMQ_ROUTING_KEY: ${RABBITMQ_ROUTING_KEY:-e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208=}
+  RABBITMQ_COLLECTION_MESSAGES: ${RABBITMQ_COLLECTION_MESSAGES:-Messages_rabbitmq}
+  RABBITMQ_COLLECTION_SUMMARY: ${RABBITMQ_COLLECTION_SUMMARY:-Summary_interactions}
+  RABBITMQ_EXCHANGE_NOTIFICATIONSPUSH: ${RABBITMQ_EXCHANGE_NOTIFICATIONSPUSH:-notificationspush}
+
+x-common-environment-RABBITMQ: &env-RABBITMQ
+  RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-admin}
+  RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-123456}
+
+x-common-environment-MS_COURSES: &env-MS_COURSES
+  MS_COURSES: ${MS_COURSES:-http://ms_courses:3050/mscourses}
+
+x-common-environment-MS_COURSES_NEST: &env-MS_COURSES_NEST
+  MS_COURSES_NEST: ${MS_COURSES_NEST:-http://ms_courses_nest:3080/mscourses}
+
+x-common-environment-MS_GATEWAY: &env-MS_GATEWAY
+  MS_GATEWAY: ${MS_GATEWAY:-http://api_gateway:3002}
+
+x-common-environment-MS_SYNC: &env-MS_SYNC
+  MS_SYNC: ${MS_SYNC:-http://ms_sync:3020/mssync}
+
+x-common-environment-SYNC_TCP: &env-SYNC_TCP
+  MS_SYNC_PORT_TCP: ${MS_SYNC_PORT_TCP:-3021}
+
+x-common-environment-MS_WEB: &env-MS_WEB
+  MS_WEB: ${MS_WEB:-http://webcentral:3000}
+
+x-common-environment-NGIX: &env-NGIX
+  WEB_HOST: ${WEB_HOST:-webcentral:3000}
+  MS_GATEWAY_HOST: ${MS_GATEWAY_HOST:-api_gateway:3002}
+  MS_MG_HOST: ${MS_MG_HOST:-ms_mg:3010}
+  MS_COURSES: ${MS_COURSES:-ms_courses:3050}
+  MS_COURSES_NEST: ${MS_COURSES_NEST:-ms_courses_nest:3080}
+  MS_SYNC_HOST: ${MS_SYNC:-ms_sync:3020}
+  MS_VIDEOS_HOST: ${MS_VIDEOS_HOST:-ms_videos:3070}
+
+services:
+  ######################## Microservicios utils ########################
+  ms_utils_dev:
+    volumes:
+      - ../volumes/fragata-utils:/fragata-utils
+    profiles:
+      - dev
+    container_name: ms_utils
+    build:
+      target: dev
+      context: ../volumes/fragata-utils
+
+    ports:
+      - "${MS_UTILS_PORT:-3040}:${MS_UTILS_PORT:-3040}"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-MONGO-USER
+        - *env-REDIS
+        - *env-UTILS
+        - *env-MONGO-UTILS
+        # - *env-MS_GATEWAY
+        - *env-MS_WEB
+        - *env-RABBITMQ-CONFIG
+  ms_utils_prod:
+    profiles:
+      - prod
+    container_name: ms_utils
+    build:
+      target: production
+      context: ../volumes/fragata-utils
+
+    ports:
+      - "${MS_UTILS_PORT:-3040}:${MS_UTILS_PORT:-3040}"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-REDIS
+        - *env-MONGO-USER
+        - *env-UTILS
+        - *env-MONGO-UTILS
+        # - *env-MS_GATEWAY
+        - *env-MS_WEB
+        - *env-RABBITMQ-CONFIG
+  ######################## Api gateway ########################
+  apigateway_dev:
+    container_name: api_gateway
+    build:
+      target: dev
+      context: ../volumes/api_gateway
+    ports:
+      - "${MS_PORT_GATEWAY:-3002}:${MS_PORT_GATEWAY:-3002}"
+    profiles:
+      - dev
+    networks:
+      - fragataTest
+
+    volumes:
+      - ../volumes/api_gateway:/apigateway
+    environment:
+      <<:
+        - *env-MONGO-USER
+        - *env-apigateway
+        # --- Microservicios
+        - *env-MG
+        - *env-MG-2
+        - *env-NV
+        - *env-UTILS
+        - *env-MS_WEB
+        - *env-COURSES-NEST
+        - *env-Courses
+        # --- base de datos cache REDIS --- #
+        - *env-REDIS
+        # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        # --- MS NOTIFICATIONS --- #
+        - *env-NOTIFICATIONS
+        - *env-MEDIA
+    depends_on:
+      - rabbitmq
+
+  apigateway_prod:
+    container_name: api_gateway
+    build:
+      target: production
+      context: ../volumes/api_gateway
+      args:
+        - PORT= ${MS_PORT_GATEWAY:-3002}
+    ports:
+      - "${PORT:-3002}:${PORT:-3002}"
+    profiles:
+      - prod
+    environment:
+      <<:
+        - *env-MONGO-USER
+        - *env-apigateway
+        # --- Microservicios
+        - *env-MG
+        - *env-MG-2
+        - *env-NV
+        - *env-UTILS
+        - *env-MS_WEB
+        - *env-COURSES-NEST
+        - *env-Courses
+        # --- base de datos cache REDIS --- #
+        - *env-REDIS
+        # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        # --- MS NOTIFICATIONS --- #
+        - *env-NOTIFICATIONS
+        - *env-MEDIA
+
+    networks:
+      - fragataTest
+    depends_on:
+      - rabbitmq
+
+  ######################## Microservicios metodo de graficacion ########################
+  ms_mg_dev:
+    container_name: ms_mg
+    build:
+      target: dev
+      context: ../volumes/MS-MG
+    ports:
+      - "${MS_MG_PORT:-3010}:${MS_MG_PORT:-3010}"
+    profiles:
+      - dev
+    environment:
+      MS_MG_MODE: dev
+      <<:
+        - *env-MG
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+        - *env-UTILS
+
+    networks:
+      - fragataTest
+    volumes:
+      - ../volumes/MS-MG:/MS-MG
+
+  ms_mg_prod:
+    profiles:
+      - prod
+    container_name: MS-MG
+    build:
+      target: production
+      context: ../volumes/MS-MG
+    ports:
+      - "${MS_MG_PORT:-3010}:${MS_MG_PORT:-3010}"
+    environment:
+      MS_MG_MODE: production
+      <<:
+        - *env-MG
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+        - *env-UTILS
+    networks:
+      - fragataTest
+
+  ######################## Microservicios numero y variable ########################
+
+  ######################## Microservicios metodo de graficacion 2 ########################
+  ms_mg_dev_2:
+    container_name: ms_mg_2
+    build:
+      target: dev
+      context: ../volumes/ms_mg_new_structure
+    ports:
+      - "${MS_MG_2_PORT:-3014}:${MS_MG_2_PORT:-3014}"
+    profiles:
+      - dev
+    environment:
+      MS_MG_2_MODE: dev
+      <<:
+        - *env-MG-2
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+
+    networks:
+      - fragataTest
+    volumes:
+      - ../volumes/ms_mg_new_structure:/ms_mg_new_structure
+
+  ms_mg_2_prod:
+    profiles:
+      - prod
+    container_name: ms_mg_2
+    build:
+      target: production
+      context: ../volumes/ms_mg_new_structure
+    ports:
+      - "${MS_MG_2_PORT:-3014}:${MS_MG_2_PORT:-3014}"
+    environment:
+      MS_MG_2_MODE: production
+      <<:
+        - *env-MG-2
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+
+    networks:
+      - fragataTest
+  ######################## Microservicios numero y variable ########################
+
+  ms_nv_dev:
+    profiles:
+      - dev
+    volumes:
+      - ../volumes/numeros-y-variables:/numeros-y-variables
+    container_name: ms-nv
+    build:
+      target: dev
+      context: ../volumes/numeros-y-variables
+    ports:
+      - "${MS_NV_PORT:-3011}:${MS_NV_PORT:-3011}"
+    environment:
+      MS_NV_MODE: dev
+      <<:
+        - *env-NV
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+
+    networks:
+      - fragataTest
+
+  ms_nv_prod:
+    profiles:
+      - prod
+    container_name: ms-nv
+    build:
+      target: production
+      context: ../volumes/numeros-y-variables
+    ports:
+      - "${MS_NV_PORT:-3011}:${MS_NV_PORT:-3011}"
+    environment:
+      MS_NV_MODE: production
+      <<:
+        - *env-NV
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+
+    networks:
+      - fragataTest
+
+  ######################## Microservicios cursos ########################
+  ms_courses_prod:
+    container_name: ms_courses
+    profiles:
+      - prod
+    build:
+      target: production
+      context: ../volumes/microcurses
+    ports:
+      - "${MS_COURSES_PORT:-3050}:${MS_COURSES_PORT:-3050}"
+    networks:
+      - fragataTest
+    environment:
+      <<:
+        - *env-MS_GATEWAY
+        - *env-MONGO-COURSES
+        - *env-MONGO-USER
+        - *env-MONGO-SYNC
+        - *env-Courses # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-MS_WEB
+
+      # Microservicio SYNC
+      MS_HOST: "http://ms_courses"
+    depends_on:
+      - rabbitmq
+
+  ms_courses_dev:
+    container_name: ms_courses
+    volumes:
+      - ../volumes/microcurses:/microcurses
+    profiles:
+      - dev
+    build:
+      target: dev
+      context: ../volumes/microcurses
+    ports:
+      - "${MS_COURSES_PORT:-3050}:${MS_COURSES_PORT:-3050}"
+    networks:
+      - fragataTest
+    environment:
+      <<:
+        - *env-MS_GATEWAY
+        - *env-MONGO-COURSES
+        - *env-MONGO-USER
+        - *env-MONGO-SYNC
+        - *env-Courses # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-MS_WEB
+
+      MS_HOST: "http://ms_courses"
+    depends_on:
+      - ms_utils_dev
+      - rabbitmq
+
+  ######################## Microservicios cursos nuevo Nest ########################
+  ms_courses_nest_prod:
+    container_name: ms_courses_nest
+    profiles:
+      - prod
+    build:
+      target: production
+      context: ../volumes/ms_microcurses_nest
+    ports:
+      - "${MS_COURSES_NEST_PORT:-3080}:${MS_COURSES_NEST_PORT:-3080}"
+    networks:
+      - fragataTest
+    environment:
+      <<:
+        - *env-MS_GATEWAY
+        - *env-MONGO-COURSES
+        - *env-MONGO-USER
+        - *env-MONGO-SYNC
+        - *env-SYNC
+        - *env-SYNC_TCP
+        - *env-COURSES-NEST # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-REDIS
+        - *env-MS_WEB
+        - *env-UTILS
+
+      # Microservicio SYNC
+      MS_HOST: "http://ms_courses_nest"
+    depends_on:
+      - rabbitmq
+
+  ms_courses_nest_dev:
+    container_name: ms_courses_nest
+    volumes:
+      - ../volumes/ms_microcurses_nest:/ms_microcurses_nest
+    profiles:
+      - dev
+    build:
+      target: dev
+      context: ../volumes/ms_microcurses_nest
+    ports:
+      - "${MS_COURSES_NEST_PORT:-3080}:${MS_COURSES_NEST_PORT:-3080}"
+    networks:
+      - fragataTest
+    environment:
+      <<:
+        - *env-MS_GATEWAY
+        - *env-MONGO-COURSES
+        - *env-MONGO-USER
+        - *env-MONGO-SYNC
+        - *env-SYNC
+        - *env-SYNC_TCP
+        - *env-REDIS
+        - *env-COURSES-NEST # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-MS_WEB
+        - *env-UTILS
+
+      MS_HOST: "http://ms_courses_nest"
+    depends_on:
+      - rabbitmq
+
+  ######################## Microservicios sincronizacion ########################
+  fragata_async_dev:
+    profiles:
+      - dev
+    volumes:
+      - ../volumes/ms_sync:/ms_sync
+    container_name: ms_sync
+    build:
+      target: dev
+      context: ../volumes/ms_sync
+    ports:
+      - "${PORT:-3020}:${PORT:-3020}"
+    environment:
+      <<:
+        - *env-SYNC
+        - *env-SYNC_TCP
+        - *env-MONGO-SYNC
+        - *env-MONGO-USER
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+        - *env-MS_GATEWAY
+        # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-REDIS
+
+      MS_COURSES_HOST: "http://ms_courses:3050"
+
+    networks:
+      - fragataTest
+    depends_on:
+      - rabbitmq
+
+  fragata_async_prod:
+    profiles:
+      - prod
+    container_name: ms_sync
+    build:
+      target: production
+      context: ../volumes/ms_sync
+    ports:
+      - "${PORT:-3020}:${PORT:-3020}"
+    environment:
+      <<:
+        - *env-SYNC
+        - *env-SYNC_TCP
+        - *env-MONGO-SYNC
+        - *env-MS_COURSES
+        - *env-COURSES-NEST
+        - *env-MONGO-USER
+        - *env-MS_GATEWAY
+        # --- Rabbit --- #
+        - *env-RABBITMQ-CONFIG
+        - *env-REDIS
+
+      MS_COURSES_HOST: "http://ms_courses:3050/mscourses"
+
+    networks:
+      - fragataTest
+    depends_on:
+      - rabbitmq
+
+  ######################## ms_notifications ########################
+  ms_notifications_dev:
+    volumes:
+      - ../volumes/ms_notifications:/ms_notifications
+    profiles:
+      - dev
+    container_name: ms_notifications
+    build:
+      target: dev
+      context: ../volumes/ms_notifications
+
+    ports:
+      - "${MS_NOTIFICATIONS_PORT:-3060}:3000"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-NOTIFICATIONS
+        - *env-NOTIFICATIONSPUSH
+        - *env-RABBITMQ-CONFIG
+        - *env-MONGO-NOTIFICATIONS
+        - *env-NODEMAILER
+
+  ms_notifications_prod:
+    profiles:
+      - prod
+    container_name: ms_notifications
+    build:
+      target: production
+      context: ../volumes/ms_notifications
+
+    ports:
+      - "${MS_NOTIFICATIONS_PORT:-3060}:3000"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-NOTIFICATIONS
+        - *env-NOTIFICATIONSPUSH
+        - *env-RABBITMQ-CONFIG
+        - *env-MONGO-NOTIFICATIONS
+        - *env-NODEMAILER
+    ######################## Microservicios Archivos ########################
+  ms_media_dev:
+    volumes:
+      - ../volumes/ms_media:/ms_media
+    profiles:
+      - dev
+    container_name: ms_media
+    build:
+      target: dev
+      context: ../volumes/ms_media
+
+    ports:
+      - "${MS_MEDIA_PORT:-3090}:3000"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-MEDIA
+        - *env-minios-credentials
+
+  ms_media_prod:
+    profiles:
+      - prod
+    container_name: ms_media
+    build:
+      target: production
+      context: ../volumes/ms_media
+
+    ports:
+      - "${MS_MEDIA_PORT:-3090}:3000"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-MEDIA
+        - *env-minios-credentials
+
+  ######################## Microservicios videos ########################
+  fragata_videos_dev:
+    profiles:
+      - dev
+    volumes:
+      - ../volumes/fragata-videos:/ms_videos
+    container_name: ms_videos
+    build:
+      target: dev
+      context: ../volumes/fragata-videos
+    ports:
+      - "${MS_VIDEOS_PORT:-3070}:${MS_VIDEOS_PORT:-3070}"
+    environment:
+      <<:
+        - *env-Videos
+
+    networks:
+      - fragataTest
+
+  fragata_videos_prod:
+    profiles:
+      - prod
+    container_name: ms_videos
+    build:
+      target: production
+      context: ../volumes/fragata-videos
+    ports:
+      - "${MS_VIDEOS_PORT:-3070}:${MS_VIDEOS_PORT:-3070}"
+    environment:
+      <<:
+        - *env-Videos
+    networks:
+      - fragataTest
+
+  ######################## Rabbitmq  ########################
+  rabbitmq:
+    profiles:
+      - dev
+      - prod
+    container_name: rabbitmq
+    image: rabbitmq:3-management # Utiliza la imagen con la consola de administración
+    ports:
+      - "5672:5672"
+      - "15672:15672" # Exponer el puerto de la consola de administración
+    environment:
+      <<: *env-RABBITMQ
+    volumes:
+      - ../DBvolumes/rabbitmq:/var/lib/rabbitmq
+    networks:
+      - fragataTest
+  ######################## nginx ########################
+  nginx:
+    profiles:
+      - dev
+      - prod
+    build: ../nginx
+    container_name: nginx
+    ports:
+      - "8080:8080"
+    networks:
+      - fragataTest
+
+    environment:
+      <<:
+        - *env-NGIX
+
+volumes:
+  redis:

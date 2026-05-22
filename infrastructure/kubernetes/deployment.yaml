@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: infrastructure
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: infrastructure
+  template:
+    metadata:
+      labels:
+        app: infrastructure
+    spec:
+      nodeSelector:
+          env: prod
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - name: infrastructure
+          image: alpine:latest
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Hello K3s!";
+              echo "Secret value: $SSH_KEY";
+              sleep 60
+          envFrom:
+            - configMapRef:
+                name: app-config

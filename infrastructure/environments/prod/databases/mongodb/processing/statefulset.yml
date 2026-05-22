@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb-notifications
+  namespace: fragata
+  labels:
+    app: mongodb-notifications
+spec:
+  serviceName: mongodb-notifications
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb-notifications
+  template:
+    metadata:
+      labels:
+        app: mongodb-notifications
+    spec:
+      securityContext:
+        fsGroup: 999  # UID de Mongo
+      containers:
+        - name: mongodb-notifications
+          image: mongo:6.0.8
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MS_MODE
+              value: production
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mongo-credentials-prd
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: mongo-credentials-prd
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              memory: 4Gi
+          livenessProbe:
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          #readinessProbe:
+          #  exec:
+          #    command:
+          #      - mongosh
+          #      - --quiet
+          #      - --host
+          #      - 127.0.0.1
+          #      - --eval
+          #      - "db.adminCommand('ping')"
+          #  initialDelaySeconds: 30   # Espera inicial antes de la primera prueba
+          #  periodSeconds: 10         # Cada cuánto se prueba
+          #  timeoutSeconds: 5         # Tiempo máximo por prueba
+          #  failureThreshold: 10      # Cantidad de fallos antes de marcar como no listo
+          volumeMounts:
+            - name: mongo-data
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: mongo-init
+          hostPath:
+            path: /home/fragata/platform_fragata/kubernetes/data-base/init/notifications
+            type: Directory
+  volumeClaimTemplates:
+    - metadata:
+        name: mongo-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 20Gi

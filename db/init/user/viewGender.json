@@ -1,0 +1,55 @@
+db.createView(
+  "userGenderStats", // Nombre de la vista
+"users", // ← ¡Cambia "users" si tu colección tiene otro nombre!
+[
+  {
+      $group: {
+        _id: null,
+        masculino: {
+          $sum: { $cond: [
+            { $eq: [
+                "$gender",
+                "Masculino"
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+        femenino: {
+          $sum: { $cond: [
+            { $eq: [
+                "$gender",
+                "Femenino"
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+        other: {
+          $sum: { $cond: [
+            { $eq: [
+                "$gender",
+                "Otro"
+              ]
+            },
+            1,
+            0
+          ]
+        }
+      },
+    }
+  },
+  {
+      $project: {
+        _id: 0,
+        masculino: 1,
+        femenino: 1,
+        others: 1
+    }
+  }
+]
+)

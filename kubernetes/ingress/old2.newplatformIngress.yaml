@@ -1,0 +1,36 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: newplatform-ingressroute
+  namespace: fragata
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`newplatform.fragata.com.ve`) # Ajusta el host según tu dominio
+      priority: 10
+      services:
+        - kind: Service
+          name: fragata-courses-svc
+          namespace: fragata
+          port: 3050
+    - kind: Rule
+      match: Host(`newplatform.fragata.com.ve`) && PathPrefix(`/gateway`)
+      priority: 10
+      services:
+        - kind: Service
+          name: apigateway-svc
+          namespace: fragata
+          port: 3002
+    - kind: Rule
+      match: Host(`newplatform.fragata.com.ve`) && PathPrefix(`/`)
+      priority: 10
+      services:
+        - kind: Service
+          name: webcentral-svc
+          namespace: fragata
+          port: 3005
+  tls:
+    secretName: newplatform-tls

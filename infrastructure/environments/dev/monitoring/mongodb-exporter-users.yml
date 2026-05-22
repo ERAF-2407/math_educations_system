@@ -1,0 +1,42 @@
+# ============================================
+# MONGODB EXPORTER
+# ============================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-exporter-users
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb-exporter-users
+  template:
+    metadata:
+      labels:
+        app: mongodb-exporter-users
+    spec:
+      containers:
+        - name: mongodb-exporter-users
+          image: percona/mongodb_exporter:0.40.0
+          args:
+            - "--mongodb.uri=mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-2.mongodb-users.fragata.svc.cluster.local:27017/?replicaSet=rs0"
+            - "--collect-all"
+            - "--compatible-mode"
+          ports:
+            - name: metrics
+              containerPort: 9216
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-exporter-users
+  namespace: fragata
+spec:
+  ports:
+    - name: metrics
+      port: 9216
+      targetPort: 9216
+  selector:
+    app: mongodb-exporter-users
+  type: ClusterIP

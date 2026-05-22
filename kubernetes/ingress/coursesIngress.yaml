@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: courses-ingress
+  namespace: fragata
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+spec:
+  tls:
+    - hosts:
+        - courses.fragata.com.ve
+      secretName: courses-cert
+  rules:
+    - host: courses.fragata.com.ve
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-courses-svc
+                port:
+                  number: 3050

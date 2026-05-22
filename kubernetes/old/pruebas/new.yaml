@@ -1,0 +1,421 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  MS_UTILS_MONGODB_URI: mongodb://userExample:examplex321@mongodb-1:27018/
+  MS_UTILS_DB: Fragata_Utils
+  MS_UTILS_COLLECTION_CATEGORY: Categorias
+  MS_UTILS_COLLECTION_INSTITUTIONS: Instituciones
+  MS_UTILS_COLLECTION_QUESTIONS: Security_questions
+
+  MS_SYNC_MONGODB_URI: mongodb://userExample:examplex321@mongodb-2:27019/
+  MS_SYNC_DB: Fragata_Sync
+  MS_SYNC_COLLECTION: P20241
+  MS_SYNC_INDEXFIELD: idCurse
+  MS_SYNC_HASHBODY_COLLECTION: collectionHashBody
+
+  MS_USERS_MONGODB_URI: mongodb://userExample:examplex321@mongodb-3:27020/
+  MS_USERS_DB: Fragata_Users
+  MS_USERS_COLLECTION: users
+
+  MS_COURSES_MONGODB_URI: mongodb://userExample:examplex321@mongodb-4:27021/
+  MS_COURSES_DB: Fragata_Courses
+  MS_COURSES_COLLECTION: Fragata_Courses
+  MS_COURSES_COLLECTION_GENERAL: Courses_general
+  MS_COURSES_COLLECTION_AVAILABLE: Courses_available
+  MS_COURSES_COLLECTION_EXAMS: Exams_available
+  MS_COURSES_PORT: "3050"
+
+  MS_PORT_GATEWAY: "3002"
+  MS_MG_PORT: "3010"
+  MS_NV_PORT: "3011"
+  MS_UTILS_PORT: "3040"
+  MS_COURSES_HOST: "http://courses-service"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+
+  RABBITMQ_URL: amqp://admin:123456@rabbitmq-service
+  RABBITMQ_EXCHANGE_ENROLLMENTS: enrollments
+  RABBITMQ_EXCHANGE_INTERACTIONS: interactions
+  RABBITMQ_EXCHANGE_ACTIVITYS: activities
+  RABBITMQ_EXCHANGE_EVALUATIONS: evaluations
+  RABBITMQ_COLLECTION_MESSAGES: Messages_rabbitmq
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secrets
+type: Opaque
+data:
+  RABBITMQ_DEFAULT_USER: YWRtaW4=  # admin
+  RABBITMQ_DEFAULT_PASS: MTIzNDU2  # 123456
+
+
+#### Deployment ####
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  labels:
+    app: api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: your-registry/api_gateway:production
+          ports:
+            - containerPort: 3002
+          env:
+            - name: MS_PORT_GATEWAY
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_PORT_GATEWAY
+            - name: MS_MG_HOST
+              value: "http://ms-mg"
+            - name: MS_NV_HOST
+              value: "http://ms-nv"
+            - name: MS_UTILS_HOST
+              value: "http://ms-utils"
+            - name: REDIS_HOST
+              value: "redis-service"
+            - name: RABBITMQ_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: RABBITMQ_URL
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-mg
+  labels:
+    app: ms-mg
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-mg
+  template:
+    metadata:
+      labels:
+        app: ms-mg
+    spec:
+      containers:
+        - name: ms-mg
+          image: your-registry/ms_mg:production
+          ports:
+            - containerPort: 3010
+          env:
+            - name: MS_MG_MODE
+              value: "production"
+            - name: MS_MG_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_MG_PORT
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-nv
+  labels:
+    app: ms-nv
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-nv
+  template:
+    metadata:
+      labels:
+        app: ms-nv
+    spec:
+      containers:
+        - name: ms-nv
+          image: your-registry/ms_nv:production
+          ports:
+            - containerPort: 3011
+          env:
+            - name: MS_NV_MODE
+              value: "production"
+            - name: MS_NV_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_NV_PORT
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-utils
+  labels:
+    app: ms-utils
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-utils
+  template:
+    metadata:
+      labels:
+        app: ms-utils
+    spec:
+      containers:
+        - name: ms-utils
+          image: your-registry/ms_utils:production
+          ports:
+            - containerPort: 3040
+          env:
+            - name: MS_UTILS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_UTILS_PORT
+            - name: MS_UTILS_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: MS_UTILS_MONGODB_URI
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fragata-courses
+  labels:
+    app: fragata-courses
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fragata-courses
+  template:
+    metadata:
+      labels:
+        app: fragata-courses
+    spec:
+      containers:
+        - name: fragata-courses
+          image: your-registry/fragata_courses:production
+          ports:
+            - containerPort: 3050
+          env:
+            - name: MS_COURSES_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_COURSES_PORT
+            - name: MS_COURSES_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: MS_COURSES_MONGODB_URI
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-sync
+  labels:
+    app: ms-sync
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ms-sync
+  template:
+    metadata:
+      labels:
+        app: ms-sync
+    spec:
+      containers:
+        - name: ms-sync
+          image: your-registry/ms_sync:production
+          ports:
+            - containerPort: 3020
+          env:
+            - name: MS_SYNC_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: MS_SYNC_PORT
+            - name: MS_SYNC_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: MS_SYNC_MONGODB_URI
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  labels:
+    app: rabbitmq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:3-management
+          ports:
+            - containerPort: 5672
+            - containerPort: 15672
+          env:
+            - name: RABBITMQ_DEFAULT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: RABBITMQ_DEFAULT_USER
+            - name: RABBITMQ_DEFAULT_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: RABBITMQ_DEFAULT_PASS
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: your-registry/nginx:stable-alpine
+          ports:
+            - containerPort: 8080
+          env:
+            - name: WEB_HOST
+              value: "http://web-host"
+            - name: MS_GATEWAY_HOST
+              value: "http://api-gateway"
+
+
+#### SERVICES ###
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3002
+      targetPort: 3002
+  selector:
+    app: api-gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-mg
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3010
+      targetPort: 3010
+  selector:
+    app: ms-mg
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-nv
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3011
+      targetPort: 3011
+  selector:
+    app: ms-nv
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-utils
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3040
+      targetPort: 3040
+  selector:
+    app: ms-utils
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-courses
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3050
+      targetPort: 3050
+  selector:
+    app: fragata-courses
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-sync
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3020
+      targetPort: 3020
+  selector:
+    app: ms-sync
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+spec:
+  type: ClusterIP
+  ports:
+    - port: 5672
+      targetPort: 5672
+    - port: 15672
+      targetPort: 15672
+  selector:
+    app: rabbitmq
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: nginx
+
+---
+

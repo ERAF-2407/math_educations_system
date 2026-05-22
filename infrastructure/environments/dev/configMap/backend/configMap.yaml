@@ -1,0 +1,120 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: fragata-dev
+data:
+# VIDEOS:
+  MS_VIDEOS_PORT: "3070"
+  MS_VIDEOS_HOST: "fragata-videos-svc"
+# NODEMAILER:
+  MAILER_HOST: "mail.fragata.com.ve"
+  MAILER_PORT: "587"
+  MAILER_USER: "no-responder@fragata.com.ve"
+  MAILER_PASSWORD: "_,ENEtiL,51"
+  MAILER_TITLE_FROM: "Fragata"
+# MONGO-NOTIFICATIONS:
+  MS_NOTIFICATIONS_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongo-notifications-svc:27022/"
+  MS_NOTIFICATIONS_DB: "Fragata_Notifications"
+  MS_NOTIFICATIONS_COLLECTION_EMAIL: "Emails_templates"
+# NOTIFICATIONS:
+  MS_NOTIFICATIONS_PORT: "3060"
+  MS_NOTIFICATIONS_HOST: "ms-notifications-svc"
+# NOTIFICATIONSPUSH:
+  FIREBASE_PRIVATE_KEY: "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDXQLA6A9TfDm21\np6f+dg1IcHmdPNq3sczYYg/yPflCNI9DNJofLjq66y3WWjCWety+IZU+O5tN95pJ\nR2v6lx7R5XhWrvBb2Miy4pQ1iyd8f6cLxOgxOr77ntG+PpPiO9LQrMJzNWe4LjLd\nakcoKB0M/jorZfb7/OEaTmarSmGkEULrKVFIR1tOTk6fXDypcIqFo6vgxOH1SrPL\nIEocZdSzEGPBNPOe/sfJ0cZSG4mHc3RvsW0yfrwv5/XiD3dll5re6fTnm1QkP/pE\nmC0UZdj4tTtTiOS74YyybqsN2jPM9jr/Z6GBiDweHE0zS41mJxLiETFgMZ+F9xwn\nNZMqrh6dAgMBAAECggEADrZxtS1w3eQvFIUGowpvov1pGpm/u2GQRlQBkgWxZViR\nWD8er7Xptr//bJDSlF6GewpxmITbeytK5OpYU5MDvMYKASbI8AYzxaJeDgDabJSP\nFutZEZBZ4Hn9DRta4VJEeRXt3pEOa1ThDihG/9QqFCrGUBQSmyuwOSuVseyOGvgg\n8QMBr9YgZSA2G5BkV/CxHAsyOJDIpFvQj+eaQY0mJ7N+j1KHIm6h/wrvm18U9Uac\n9WDHWdHWrndgwTD1ismREt9zx8r+Sf/EItlmvdmA92bEWbtT7lRbG7g1Poi6h92o\n/OVEgK/NoQstvTgBayZxsYvr6F8MGHmSlUflvt9aMQKBgQD2umC+TiXwXeCCfQg2\nPOy/XsCnBslXOvMLmwKoj/nbVpfpjm8IjcOOklCAZC+U8WAq1kLMqxr4CTQxen7x\ngzK997TSQ5R/99+5nUHobUKfUVZ4P92EjdbdqaJD7RSwRcohgT8He/kxo6xA+yGn\nGqrjTT/HXhUl7kpwarqSHDoT9QKBgQDfV4FMNOtQEIpqc0e296vS4dVCajLLGS8d\nN5B2l5JAk+WWwT276+XKG9HuRgGnPiz9w0fH9MqFPbON90hb1kWq2AhvlAJd0VWH\ngxorqhEXQV+/a1rQhriQV0Zcg1OyhyH+Fik1IJn3isPIpXKV59MeaJPz5IKwMoK/\noe+O+J3fCQKBgQCYwsLdcUNaNLWp9UIdWtF2l3MOt0v3/162Q858kVAw9sdt6yti\nD2wSHRNMuzseq+hP/YM0d4hmJES1kdOBMys6pWDGguMx7EYQBYbmIqgKPnEcWOaN\niMiNS9dU2Thi/4LsBbsBpkee7WjcfuDSNtexjoW7qcvMRWK/gcVsa5+l9QKBgQCX\nMLiBqy1EtP3OlB2PGdiCWIiyfgvGe1TulWfBMFg8SSJZzJUK+uVCzVRu1YtW+Psi\nCik0jlzul9dOGoEsUkA1KCuFxQ9ZDVW196Umu+j38jRr87O1iA23AK3MAMcPCvWS\n+NOKeHhiH9jrojyQiC/d3POTXjSuLHNgYLI3+ct9aQKBgQCwoNnn09gMbmT7jCrG\ni2k3dGP1LERPvfM2xwFE5eNhidECyswGUBrh7JF/NgGM6lzyN6WDazSsRdunGmuO\nNxbCfKgmrtxhnzNMwUj9nL2M+xMqariYgzecZ7RdG+iMPPFhbSF7ans14ANlvq4V\n9AA01StAKckhrLCMDmwiw0Gshw==\n-----END PRIVATE KEY-----\n"
+  FIREBASE_CLIENT_EMAIL: "firebase-adminsdk-grkby@fragata-b315e.iam.gserviceaccount.com"
+  FIREBASE_PROJECT_ID: "fragata-b315e"
+# MS_NV:
+  MS_NV_MODE: "production"
+  MS_NV_PORT: "3011"
+  MS_NV_HOST: "ms-nv-svc"
+# MS_MG:
+  MS_MG_MODE: "production"
+  MS_MG_HOST: "ms-mg-svc"
+  MS_MG_PORT: "3010"
+# MS_MG2:
+  MS_MG_2_HOST: "ms-mg2-svc"
+  MS_MG_2_PORT: "3014"
+  MS_MG_2_MODE: "production"
+# MS-SYNC:
+  MS_SYNC_DB: "Fragata_Sync"
+  MS_SYNC_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-async-0.mongodb-async.fragata-dev.svc.cluster.local:27017,mongodb-async-1.mongodb-async.fragata-dev.svc.cluster.local:27017,mongodb-async-2.mongodb-async.fragata-dev.svc.cluster.local:27017/?replicaSet=rs0"
+  MS_SYNC_PORT: "3020"
+  MS_SYNC_HOST: "localhost"
+  MS_SYNC_PREFIX: "mssync"
+  MS_SYNC_MODE: "production"
+  MS_SYNC_PORT_TCP: "3021"
+  #
+  MS_SYNC_COLLECTION: "P20241"
+  MS_SYNC_INDEXFIELD: "idCurse"
+  MS_SYNC_HASHBODY_COLLECTION: "collectionHashBody"
+  MS_SYNC: "https://dev.fragata.com.ve/mssync"
+# MS-USERS:
+  MS_USERS_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata-dev.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata-dev.svc.cluster.local:27017,mongodb-users-2.mongodb-users.fragata-dev.svc.cluster.local:27017/?replicaSet=rs0"
+  MS_USERS_DB: "Fragata_Users"
+  MS_USERS_COLLECTION: "users"
+  MS_USERS_COLLECTION_ACTIVITYS: "Activity_history"
+# RABBITMQ-CONFIG:
+  RABBITMQ_URL: "amqp://admin:123456@rabbitmq-svc"
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activities"
+  RABBITMQ_EXCHANGE_EVALUATIONS: "evaluations"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="
+  RABBITMQ_COLLECTION_MESSAGES: "Messages_rabbitmq"
+  RABBITMQ_EXCHANGE_NOTIFICATIONSPUSH: "notificationspush"
+  RABBITMQ_EXCHANGE_EMAIL: "email"
+# RABBITMQ:
+  RABBITMQ_DEFAULT_USER: "admin"
+  RABBITMQ_DEFAULT_PASS: "123456"
+# MS-APIGATEWAY:
+  MS_PORT_GATEWAY: "3002"
+  MS_GATEWAY_PREFIX: "gateway"
+  MS_GATEWAY_MODE: "dev"
+  REDIS_HOST: "redis-svc"
+  REDIS_PORT: "6379"
+# MS-UTILS:
+  MS_UTILS_PORT: "3040"
+  MS_UTILS_HOST: "ms-utils-svc"
+  MS_UTILS_DB: "Fragata_Utils"
+  MS_UTILS_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongo-utils-svc:27018/"
+  MS_WEB: "https://dev.fragata.com.ve"
+  MS_GATEWAY: "https://dev.fragata.com.ve/gateway"
+# MS-COURSES:
+  MS_COURSES: "https://dev.fragata.com.ve/mscourses"
+  MS_COURSES_PREFIX: "mscourses"
+  MS_COURSES_PORT: "3050"
+  MS_COURSES_HOST: "fragata-courses-svc"
+  MS_COURSES_MODE: "production"
+  MS_COURSES_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-courses-0.mongodb-courses.fragata-dev.svc.cluster.local:27017,mongodb-courses-1.mongodb-courses.fragata-dev.svc.cluster.local:27017,mongodb-courses-2.mongodb-courses.fragata-dev.svc.cluster.local:27017/?replicaSet=rs0"
+  MS_COURSES_COLLECTION: "Fragata_Courses"
+  MS_COURSES_INDEXFIELD: "idCurse"
+  MS_COURSES_DB: "Fragata_Courses"
+  MS_COURSES_COLLECTION_GENERAL: "Courses_general"
+  MS_COURSES_COLLECTION_AVAILABLE: "Courses_available"
+  MS_COURSES_COLLECTION_EXAMS: "Exams_available"
+# MS-COURSES-NEST:
+  MS_COURSES_NEST_PORT: "3080"
+  MS_COURSES_NEST_HOST: "fragata-courses-nest-svc"
+  MS_COURSES_NEST_PREFIX: "mscourses-nest"
+# MS-MEDIA
+  MS_MEDIA_PORT: "3090"
+  MS_MEDIA_HOST: "fragata-media-svc"
+# MINIOS
+  MINIO_ENDPOINT: "fragata-minios-svc"
+  MINIO_PORT: "9000"
+  MINIO_ACCESS_KEY: "userExample"
+  MINIO_SECRET_KEY: "ziboYdHe1XlSW6SMQjPUERpVzDu1UHBKXx13XJWu"
+  MINIO_USE_SSL: "false"
+  MINIO_BUCKET_NAME: "fragata-files"
+# No estan en el excel
+  MS_UTILS_COLLECTION_CATEGORY: "Categorias"
+  MS_UTILS_COLLECTION_INSTITUTIONS: "Instituciones"
+  MS_UTILS_COLLECTION_QUESTIONS: "Security_questions"
+  MS_SYNC: "https://dev.fragata.com.ve/mssync"
+  MS_EXAMS_COLLECTION_GENERAL: "Exams_available"
+  MS_GATEWAY: "https://dev.fragata.com.ve"
+# Nginx
+  WEB_HOST: "webcentral-svc:3005"
+  MS_SYNC_HOST: "localhost"
+  MS_GATEWAY_HOST: "apigateway-svc:3002"

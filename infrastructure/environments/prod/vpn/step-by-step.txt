@@ -1,0 +1,5 @@
+kubectl exec -n vpn -it deploy/openvpn -- bash
+# Dentro del contenedor:
+ovpn_genconfig -u udp://TU_IP_PUBLICA_O_DEL_LOADBALANCER
+ovpn_initpki
+exit

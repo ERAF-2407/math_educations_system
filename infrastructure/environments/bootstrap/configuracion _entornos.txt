@@ -1,0 +1,18 @@
+# como tenemos 2 nodos y queremos mantener dev y prod en el mismo cluster separaremos 
+# los pods usando taints y tolerations
+
+#listar nodos
+kucetl get nodes    
+
+    NAME         STATUS   ROLES                       AGE    VERSION
+    vmi2094140   Ready    control-plane,etcd,master   332d   v1.30.5+k3s1
+    vmi2094141   Ready    control-plane,etcd,master   332d   v1.30.5+k3s1
+
+# nodo dev
+kubectl taint nodes vmi2094141 env=dev:NoSchedule
+
+# nodo prod
+kubectl taint nodes vmi2094140 env=prod:NoSchedule
+
+#crear el namespace de fragata-dev
+kubectl create namespace fragata-dev

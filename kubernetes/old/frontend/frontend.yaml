@@ -1,0 +1,129 @@
+## Terminar de definir variables en el ConfigMap
+## Llamarlas en los Deployments
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-env
+  namespace: fragata
+data:
+### Principales ###
+  MS_PORT_WEB: "3005"
+  JWT_SECRET: "examplex321"
+  AUTH_SECRET: "test5h1nz0"
+### Next ###
+  NEXTAUTH_SECRET: "test5h1nz0"
+  NEXT_PUBLIC_MODE_ENV: "dev"
+  NEXTAUTH_URL: "http://38.242.213.159:3005"
+  NEXT_PUBLIC_MICROCOURSE: "http://microcourse-service:3050"
+  NEXT_PUBLIC_API_GATEWAY: "http://api-gateway-service:3002"
+### Users ###                    # nombres-servicios                  # quitar puerto (modo prueba)
+  USERS_MONGODB_URI: "mongodb://userExample:examplex321@mongo-users-svc:27020"
+  USERS_DB: "Fragata_Users"
+  USERS_COLLECTION: "Users"
+  USERS_TIME_SESSION: "6000"
+### Rabbitmq ###
+  RABBITMQ_URL: "amqp://admin:123456@rabbitmq-service"
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activitys"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webcentral
+  namespace: fragata
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: webcentral
+  template:
+    metadata:
+      labels:
+        app: webcentral
+    spec:
+      containers:
+        - name: webcentral
+          image: localhost:5000/front-webcentral_prod
+          ports:
+            - containerPort: 3000
+          env:
+### Principales ###
+            - name: MS_PORT_WEB
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: MS_PORT_WEB
+            - name: JWT_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: JWT_SECRET
+### Next ###
+            - name: NEXT_PUBLIC_MODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_MODE_ENV
+            - name: NEXTAUTH_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXTAUTH_SECRET
+            - name: NEXTAUTH_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXTAUTH_URL
+            - name: NEXT_PUBLIC_MICROCOURSE
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_MICROCOURSE
+            - name: NEXT_PUBLIC_API_GATEWAY
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: NEXT_PUBLIC_API_GATEWAY
+### Users ###
+            - name: MS_PORT_WEB
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: MS_PORT_WEB
+            - name: JWT_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: JWT_SECRET
+  #web mongo user 
+            - name: USERS_MONGODB_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_MONGODB_URI
+            - name: USERS_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: web-env
+                  key: USERS_DB
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: webcentral-service
+  namespace: fragata
+spec:
+  selector:
+    app: webcentral
+  ports:
+    - protocol: TCP
+      port: 3005
+      targetPort: 3000
+      nodePort: 30002
+  type: NodePort

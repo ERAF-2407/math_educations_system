@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: newmonitoreo
+  namespace: monitoring
+  annotations:
+    spec.ingressClassName: traefik
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: fragata-redirect-https@kubernetescrd
+spec:
+  rules:
+    - host: newmonitoreo.fragata.com.ve
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: prometheus-grafana
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - newmonitoreo.fragata.com.ve
+      secretName: newmonitoreo-tls

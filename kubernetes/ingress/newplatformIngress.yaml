@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: newplatform-ingress
+  namespace: fragata
+  annotations:
+    spec.ingressClassName: traefik
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: fragata-redirect-https@kubernetescrd
+spec:
+  rules:
+    - host: newplatform.fragata.com.ve
+      http:
+        paths:
+          - path: /mssync
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-async-svc
+                port:
+                  number: 3020
+          - path: /mscourses
+            pathType: Prefix
+            backend:
+              service:
+                name: fragata-courses-svc
+                port:
+                  number: 3050
+          - path: /gateway
+            pathType: Prefix
+            backend:
+              service:
+                name: apigateway-svc
+                port:
+                  number: 3002
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: webcentral-svc
+                port:
+                  number: 3005
+  tls:
+    - hosts:
+        - newplatform.fragata.com.ve
+      secretName: newplatform-tls

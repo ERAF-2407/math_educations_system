@@ -1,0 +1,68 @@
+dentro del pod mongodb-xxxx-0 (primario)
+
+mongosh
+
+use admin
+
+# inicializar replicación entre los nodos
+rs.initiate({
+  _id: "rs0",
+  members: [
+    { _id: 0, host: "mongodb-xxxxx-0.mongodb-xxxxx.fragata.svc.cluster.local:27017" },
+    { _id: 1, host: "mongodb-xxxxx-1.mongodb-xxxxx.fragata.svc.cluster.local:27017" },
+    { _id: 2, host: "mongodb-xxxxx-2.mongodb-xxxxx.fragata.svc.cluster.local:27017" }
+  ]
+})
+
+# crear usuario con privilegios
+db.createUser({
+  user: "prepro",
+  pwd: "TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0",
+  roles: [ { role: "root", db: "admin" } ]
+})
+
+
+#prod
+db.auth("fragata", "NQEDWzPZL0A3TLF8OmRCMAuOPXVu6Ni8EqhKYEk")
+
+#prepro
+db.auth("prepro", "TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0")
+
+# verificar replicación
+rs.status()
+
+mongorestore \
+  --username prepro \
+  --password TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0 \
+  --authenticationDatabase admin \
+  --db Fragata_Users \
+  /tmp/migration_fragata_users_250826/Fragata_Users
+
+
+
+mongorestore \
+  --username prepro \
+  --password TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0 \
+  --authenticationDatabase admin \
+  --db Fragata_Sync \
+  /tmp/migration_fragata_async_250826/Fragata_Sync
+
+
+
+
+kubectl rollout restart deployment fragata-async -n fragata
+
+
+
+
+
+mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-3.mongodb-users.fragata.svc.cluster.local:27017/?replicaSet=rs0
+
+
+
+
+MS_SYNC_MONGODB_URI: "mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-async-0.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-1.mongodb-async.fragata.svc.cluster.local:27017,mongodb-async-2.mongodb-async.fragata.svc.cluster.local:27017/?replicaSet=rs0"
+
+MS_USERS_MONGODB_URI: "mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata.svc.cluster.local:27017,mongodb-users-2.mongodb-users.fragata.svc.cluster.local:27017/?replicaSet=rs0"
+
+MS_COURSES_MONGODB_URI: "mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-courses-0.mongodb-courses.fragata.svc.cluster.local:27017,mongodb-courses-1.mongodb-courses.fragata.svc.cluster.local:27017,mongodb-courses-2.mongodb-courses.fragata.svc.cluster.local:27017/?replicaSet=rs0"

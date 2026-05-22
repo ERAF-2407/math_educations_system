@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-exporter-notifications
+  namespace: fragata
+  labels:
+    app: mongodb-exporter-notifications
+    release: kube-prometheus-stack
+spec:
+  ports:
+    - name: metrics
+      port: 9216
+      targetPort: 9216
+  selector:
+    app: mongodb-exporter-notifications

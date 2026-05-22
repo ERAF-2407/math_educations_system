@@ -1,0 +1,91 @@
+### PVs ###
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: redis-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: redis-pvc
+    namespace: fragata
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/redis
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-utils-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: mongo-utils-pvc
+    namespace: fragata
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/mongo_utils
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-async-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: mongo-async-pvc
+    namespace: fragata
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/mongo_async
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-users-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: mongo-users-pvc
+    namespace: fragata
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/mongo_users
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-courses-pv
+  namespace: fragata
+spec:
+  claimRef:
+    name: mongo-courses-pvc
+    namespace: fragata
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /home/earnaude/platform_fragata/kubernetes/data-base/DBvolumes/mongo_courses
+
+
+

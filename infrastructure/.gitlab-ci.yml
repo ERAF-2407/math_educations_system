@@ -1,0 +1,5 @@
+include:
+  - local: 'pipelines/webcentral.yml'
+  #- local: 'pipelines/ms_mg.yml'
+  #- local: 'pipelines/ms_pagos.yml'
+  #- local: 'pipelines/ms_notificaciones.yml'

@@ -1,0 +1,13 @@
+helm repo add gitlab https://charts.gitlab.io
+
+helm repo update
+
+helm upgrade --install gitlab-runner gitlab/gitlab-runner \
+  --namespace gitlab-runner --create-namespace \
+  -f gitlab-runner-values.yaml
+
+
+
+# aditional
+
+helm uninstall gitlab-runner -n gitlab-runner

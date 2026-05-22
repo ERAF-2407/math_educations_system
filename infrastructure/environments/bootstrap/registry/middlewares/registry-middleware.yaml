@@ -1,0 +1,37 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cors-middleware
+  namespace: registry
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+      - "OPTIONS"
+      - "PATCH"
+      - "HEAD"
+    accessControlAllowOriginList:
+      - "https://dev.fragata.com.ve"
+      - "https://hub.fragata.com.ve"
+      - "https://registry.fragata.com.ve"
+    accessControlAllowHeaders:
+      - "*"
+    accessControlMaxAge: 100
+    accessControlAllowCredentials: true
+    addVaryHeader: true
+    customResponseHeaders:
+      Access-Control-Allow-Credentials: "true"
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: registry-nobuffer
+  namespace: registry
+spec:
+  buffering:
+    maxRequestBodyBytes: 0
+    memRequestBodyBytes: 0
+    retryExpression: IsNetworkError()

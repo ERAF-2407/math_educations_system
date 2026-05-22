@@ -1,0 +1,24 @@
+# aplica el job de backup
+kubectl apply -f cronjob_xxx.yml
+
+# verifica que corra bien
+kubectl logs job/backup-migration-xxx -n fragata
+
+# el backups se almacena en  
+ls /var/backups/mongodb-xxx/
+
+# copialo a donde vayas a restaurarlo
+ scp -P 2840 -r /var/backups/mongodb-xnotifications/ afigueroa@38.242.213.159:/home/afigueroa/mongo-backups/
+
+# copialo al pod donde lo vas a restaurar
+kubectl cp mongo-backups/mongodb-xxx fragata-dev/mongodb-xxx-0:/dump -c mongod
+
+# verifica
+kubectl exec -it -n fragata-dev mongodb-courses-0 -c mongod -- ls -l /dump
+
+
+# restaurar
+
+mongorestore \
+  --uri="mongodb://prepro:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata-dev.svc.cluster.local:27017/?replicaSet=rs0&authSource=admin" \
+  /dump/migration_fragata_users_250911/

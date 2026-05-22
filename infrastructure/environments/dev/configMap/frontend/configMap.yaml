@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-env
+  namespace: fragata-dev
+data:
+### Principales ###
+  MS_PORT_WEB: "3005"
+  JWT_SECRET: "examplex321"
+# No esta en Excel  
+  AUTH_SECRET: "test5h1nz0"
+### Next ###
+  NEXTAUTH_SECRET: "test5h1nz0"
+  NEXT_PUBLIC_MODE_ENV: "production"
+  NEXTAUTH_URL: "https://dev.fragata.com.ve"
+  NEXT_PUBLIC_MICROCOURSE: "https://dev.fragata.com.ve/mscourses"
+  NEXT_PUBLIC_API_GATEWAY: "https://dev.fragata.com.ve" 
+  NEXT_PUBLIC_SYNC: "https://dev.fragata.com.ve/mssync"
+  NEXT_PUBLIC_VIDEOS: "https://dev.fragata.com.ve/msvideos"
+  NEXT_PUBLIC_MODE_DEBUG_ENV: "debug"
+  NEXT_PUBLIC_ANALISIS: "https://api-indicadores.fragata.com.ve"
+### Users ###
+  USERS_MONGODB_URI: "mongodb://dev:TgPvR3EaP1RsOzDbUwCLTFIfOUNJSbeWxYuzk0@mongodb-users-0.mongodb-users.fragata-dev.svc.cluster.local:27017,mongodb-users-1.mongodb-users.fragata-dev.svc.cluster.local:27017,mongodb-users-2.mongodb-users.fragata-dev.svc.cluster.local:27017/?replicaSet=rs0"
+  USERS_DB: "Fragata_Users"
+  USERS_COLLECTION: "Users"
+  USERS_TIME_SESSION: "6000"
+### Rabbitmq ### No estan en el Excel
+  RABBITMQ_URL: "amqp://admin:123456@rabbitmq-svc"
+  RABBITMQ_EXCHANGE_ENROLLMENTS: "enrollments"
+  RABBITMQ_EXCHANGE_INTERACTIONS: "interactions"
+  RABBITMQ_EXCHANGE_ACTIVITYS: "activitys"
+  RABBITMQ_ROUTING_KEY: "e54JGqXSZP94Iax1k0+3kLdcljP6L+jV98ukF2U7208="

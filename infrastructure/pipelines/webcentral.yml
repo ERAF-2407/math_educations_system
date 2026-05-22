@@ -1,0 +1,122 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  SERVICE_NAME: "webfragata"
+  REGISTRY_URL: "registry.fragata.com.ve"
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_HOST: tcp://docker:2375
+
+# =========================
+# BUILD DEV (PREPRO)
+# =========================
+PREPRO-build-webcentral:
+  stage: build
+  image: docker:24.0
+  tags: [fragata]
+  services:
+    - name: docker:24.0-dind
+      command: ["--tls=false", "--insecure-registry=registry.fragata.com.ve"]
+  variables:
+    ENVIRONMENT: "dev"
+    SOURCE_BRANCH: "develop"
+    CLONE_PATH: "./app"
+  script:
+    - apk add --no-cache git
+    - echo "📥 Clonando $SERVICE_NAME desde $SOURCE_BRANCH ($ENVIRONMENT)"
+    - git clone --branch $SOURCE_BRANCH "https://puller:${puller_pass}@gitlab.alcaravan.com.ve/matematicas/${SERVICE_NAME}.git" app
+    - cd app
+    - echo "⚙️ Construyendo imagen con Docker Compose y perfil $ENVIRONMENT"
+    - docker compose -f docker-compose.yml --env-file .env-$ENVIRONMENT --profile $ENVIRONMENT build webcentral_$ENVIRONMENT
+    - echo "🔐 Login al registry"
+    - echo $DOCKER_REGISTRY_PASSWORD | docker login -u $DOCKER_REGISTRY_USER --password-stdin $REGISTRY_URL
+    - docker tag $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:latest $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:$CI_PIPELINE_ID
+    - docker push $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:$CI_PIPELINE_ID
+    - docker push $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:latest
+  rules:
+    - when: manual
+  allow_failure: false
+
+# =========================
+# DEPLOY DEV
+# =========================
+PREPRO-deploy-webcentral:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  tags: [fragata]
+  needs: ["PREPRO-build-webcentral"]
+  variables:
+    ENVIRONMENT: "dev"
+  before_script:
+    - apk add --no-cache git yq
+    - mkdir -p ~/.kube
+    - echo "$KUBE_CONFIG_CONTENT_DEV" > ~/.kube/config
+  script:
+    - KUBE_NAMESPACE="fragata-dev"
+    - echo "puller:".${puller_pass}
+    - git clone "https://puller:${puller_pass}@gitlab.fragata.com.ve/core/$SERVICE_NAME" app
+    - cd app/kubernetes
+    - echo "📝 Actualizando imagen en deployment.yaml"
+    - yq e -i ".spec.template.spec.containers[0].image = \"$REGISTRY_URL/dev/$SERVICE_NAME:latest\"" deployment.yaml
+    - kubectl -n $KUBE_NAMESPACE apply -f .
+    - kubectl -n $KUBE_NAMESPACE rollout status deployment/${SERVICE_NAME}
+  rules:
+    - when: manual
+  allow_failure: false
+
+# =========================
+# BUILD PROD
+# =========================
+PRODUCTION-build-webcentral:
+  stage: build
+  image: docker:24.0
+  tags: [fragata]
+  services:
+    - name: docker:24.0-dind
+      command: ["--tls=false", "--insecure-registry=registry.fragata.com.ve"]
+  variables:
+    ENVIRONMENT: "prod"
+    SOURCE_BRANCH: "main"
+    CLONE_PATH: "./app"
+  script:
+    - apk add --no-cache git
+    - echo "📥 Clonando $SERVICE_NAME desde $SOURCE_BRANCH ($ENVIRONMENT)"
+    - git clone --branch $SOURCE_BRANCH "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.alcaravan.com.ve/matematicas/$SERVICE_NAME" app
+    - cd app
+    - echo "⚙️ Construyendo imagen con Docker Compose y perfil $ENVIRONMENT"
+    - docker compose -f docker-compose.yml --env-file .env-$ENVIRONMENT --profile $ENVIRONMENT build webcentral_$ENVIRONMENT
+    - echo "🔐 Login al registry"
+    - echo $DOCKER_REGISTRY_PASSWORD | docker login -u $DOCKER_REGISTRY_USER --password-stdin $REGISTRY_URL
+    - docker tag $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:latest $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:$CI_PIPELINE_ID
+    - docker push $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:$CI_PIPELINE_ID
+    - docker push $REGISTRY_URL/$ENVIRONMENT/$SERVICE_NAME:latest
+  rules:
+    - when: manual
+  allow_failure: false
+
+# =========================
+# DEPLOY PROD
+# =========================
+PRODUCTION-deploy-webcentral:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  tags: [fragata]
+  needs: ["PRODUCTION-build-webcentral"]
+  variables:
+    ENVIRONMENT: "prod"
+  before_script:
+    - apk add --no-cache git yq
+    - mkdir -p ~/.kube
+    - echo "$KUBE_CONFIG_CONTENT_PROD" > ~/.kube/config
+  script:
+    - KUBE_NAMESPACE="fragata"
+    - git clone "https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.fragata.com.ve/core/$SERVICE_NAME" app
+    - cd app/kubernetes
+    - echo "📝 Actualizando imagen en deployment.yaml"
+    - yq e -i ".spec.template.spec.containers[0].image = \"$REGISTRY_URL/prod/$SERVICE_NAME:latest\"" deployment.yaml
+    - kubectl -n $KUBE_NAMESPACE apply -f .
+    - kubectl -n $KUBE_NAMESPACE rollout status deployment/${SERVICE_NAME}
+  rules:
+    - when: manual
+  allow_failure: false

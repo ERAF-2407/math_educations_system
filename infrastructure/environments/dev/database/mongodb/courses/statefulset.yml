@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb-courses
+  namespace: fragata-dev
+spec:
+  serviceName: "mongodb-courses"
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mongodb-courses
+  template:
+    metadata:
+      labels:
+        app: mongodb-courses
+    spec:
+      tolerations:
+        - key: "env"
+          operator: "Equal"
+          value: "dev"
+          effect: "NoSchedule"
+      securityContext:
+        fsGroup: 999
+      initContainers:
+        - name: fix-keyfile-perms
+          image: busybox
+          command:
+            - sh
+            - -c
+            - |
+              cp /tmp-secrets/keyfile /etc/secrets/keyfile && \
+              chmod 600 /etc/secrets/keyfile && \
+              chown 999:999 /etc/secrets/keyfile
+          volumeMounts:
+            - name: keyfile-secret
+              mountPath: /tmp-secrets
+            - name: keyfile
+              mountPath: /etc/secrets
+      containers:
+        - name: mongod
+          image: mongo:7.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--replSet=rs0"
+            - "--keyFile=/etc/secrets/keyfile"
+            - "--bind_ip_all"
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MS_MODE
+              value: production
+            - name: MONGO_INITDB_ROOT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mongo-credentials-prd
+                  key: MONGO_INITDB_ROOT_USERNAME
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: mongo-credentials-prd
+                  key: MONGO_INITDB_ROOT_PASSWORD
+          volumeMounts:
+            - name: mongo-persistent-storage
+              mountPath: /data/db
+            - name: mongo-init
+              mountPath: /docker-entrypoint-initdb.d
+            - name: keyfile
+              mountPath: /etc/secrets
+      volumes:
+        - name: mongo-init
+          hostPath:
+            path: /home/fragata/platform_fragata/kubernetes/data-base/init/courses
+            type: Directory
+        - name: keyfile-secret
+          secret:
+            secretName: mongodb-keyfile
+        - name: keyfile
+          emptyDir: {}
+  volumeClaimTemplates:
+    - metadata:
+        name: mongo-persistent-storage
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 10Gi

@@ -1,0 +1,6694 @@
+[
+  {
+    "category": "Educacion_media",
+    "municipios": [
+      {
+        "name": "CHAGUARAMAS",
+        "instancia": "https://grupo4.fragata.com.ve",
+        "microservice": "https://node4.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "CHAGUARAMAS",
+            "liceos": [
+              {
+                "name": "U.E.N WILLIAN LARA",
+                "codigo": "OD13351202",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 48
+              },
+              {
+                "name": "U.E. PRUDENCIO ESÀA",
+                "codigo": "S0992D1202",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 84
+              },
+              {
+                "name": "U.E. PRUDENCIO ESÀA - NOCTURNA",
+                "codigo": "ON09841202",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SAN JOSE DE GUARIBE",
+        "instancia": "https://grupo2.fragata.com.ve",
+        "microservice": "https://node2.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "SAN JOSE DE GUARIBE",
+            "liceos": [
+              {
+                "name": "U.E. SIMON DIAZ",
+                "codigo": "OD08351213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "U.E. COLEGIO SANTIAGO MARIÑO",
+                "codigo": "PD00511213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 31
+              },
+              {
+                "name": "U.E. SIMÓN RODRÍGUEZ",
+                "codigo": "OD10991213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 35
+              },
+              {
+                "name": "U.E. JOSE FELIX RIBAS",
+                "codigo": "OD11001213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              },
+              {
+                "name": "E.T.A. DIEGO BAUTISTA URBANEJA",
+                "codigo": "P04D1213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              },
+              {
+                "name": "U.E. CREACION SAN JOSE DE GUARIBE",
+                "codigo": "S3192N1213",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 19
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ORTIZ",
+        "instancia": "https://grupo1.fragata.com.ve",
+        "microservice": "https://node1.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "ORTIZ",
+            "liceos": [
+              {
+                "name": "U.E.N. MIREYA DE JESÚS GÓMEZ DE MATA",
+                "codigo": "OD07931210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              },
+              {
+                "name": "U.E.N. BEATRIZ DE RODRÍGUEZ",
+                "codigo": "S1051D1210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 49
+              },
+              {
+                "name": "U.E.C.P. MERCEDES IZAGUIRRE DE CORRO",
+                "codigo": "PD00371310",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 16
+              },
+              {
+                "name": "COLEGIO DR. ROBERTO VARGAS",
+                "codigo": "PD00071210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 22
+              },
+              {
+                "name": "U.E. MONSEÑOR CELESTINO ALVAREZ",
+                "codigo": "OD11171210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 14
+              }
+            ]
+          },
+          {
+            "name": "SAN FRANCISCO DE TIZNADOS",
+            "liceos": [
+              {
+                "name": "U.E.N. CREACIÓN SAN FRANCISCO DE TIZNADOS",
+                "codigo": "OD00261210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 49
+              },
+              {
+                "name": "U.E. PEDRO ALEXANDER NIEVES",
+                "codigo": "OD07981210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              }
+            ]
+          },
+          {
+            "name": "SAN JOSÉ DE TIZNADOS",
+            "liceos": [
+              {
+                "name": "L.N. FEDERICO BRITO FIGUEROA",
+                "codigo": "OD11751210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 44
+              },
+              {
+                "name": "U.E. COLEGIO MADRE MARÍA DE SAN JOSÉ",
+                "codigo": "PD00211210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 16
+              },
+              {
+                "name": "E.T.A. SAN JOSE DE TIZNADO",
+                "codigo": "s1825D1210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              }
+            ]
+          },
+          {
+            "name": "SAN LORENZO DE TIZNADOS",
+            "liceos": [
+              {
+                "name": "E.T.A.  RÓMULO GALLEGOS",
+                "codigo": "OD00361210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ESTEROS DE CAMAGUAN",
+        "instancia": "https://grupo3.fragata.com.ve",
+        "microservice": "https://node3.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "PUERTO MIRANDA",
+            "liceos": [
+              {
+                "name": "L.N HUGO RAFAEL CHAVEZ FRIAS",
+                "codigo": "OD00771201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 17
+              }
+            ]
+          },
+          {
+            "name": "CAMAGUAN",
+            "liceos": [
+              {
+                "name": "U.E.N. SOMBRERITO",
+                "codigo": "OD06101201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E. LOS LAJEROS",
+                "codigo": "OD11841201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. COLEGIO ADVENTISTA LIBERTADOR",
+                "codigo": "PD00911201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 26
+              },
+              {
+                "name": "U.E. LA NEGRA",
+                "codigo": "OD06141201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              },
+              {
+                "name": "L.B. GERMAN FLEITAS BEROES",
+                "codigo": "S105OD1201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 68
+              },
+              {
+                "name": "L.T.D. DAVID SANDOVAL",
+                "codigo": "OD09571201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 14
+              },
+              {
+                "name": "U.E.N.L.B ELIGIO MALUENGA",
+                "codigo": "OD11231201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 63
+              }
+            ]
+          },
+          {
+            "name": "UVERITO",
+            "liceos": [
+              {
+                "name": "U.E. SIMON BOLIVAR",
+                "codigo": "S1853D1201",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 21
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JULIÁN MELLADO",
+        "instancia": "https://grupo1.fragata.com.ve",
+        "microservice": "https://node1.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "EL SOMBRERO",
+            "liceos": [
+              {
+                "name": "U.E. FRANCISCO ANTONIO RIZQUEZ",
+                "codigo": "OD08191207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "U.E. COLEGIO ARQUIDIOCESANO NUESTRA SEÑORA DEL CARMEN",
+                "codigo": "PD00421207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 63
+              },
+              {
+                "name": "U.E.N SIMÓN RODRÍGUEZ",
+                "codigo": "OD11131207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E.N. ALBERTO ISAAC PADRA",
+                "codigo": "T382D1207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 166
+              },
+              {
+                "name": "U.E. LA CACHAMA",
+                "codigo": "OD08211207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 8
+              },
+              {
+                "name": "U.E.B. PUEBLO NUEVO",
+                "codigo": "OD08141207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 32
+              },
+              {
+                "name": "C.E.A. Creación El Sombrero",
+                "codigo": "S1915N1207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              }
+            ]
+          },
+          {
+            "name": "SOSA",
+            "liceos": [
+              {
+                "name": "E.T.A. CESAR BRICEÑO",
+                "codigo": "T3503D1207",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JOSE FELIX RIBAS",
+        "instancia": "https://grupo2.fragata.com.ve",
+        "microservice": "https://node2.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "TUCUPIDO",
+            "liceos": [
+              {
+                "name": "U.E. JUANA RAMIREZ",
+                "codigo": "OD05951211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 12
+              },
+              {
+                "name": "U.E. JUANA FLORES DE RUIZ",
+                "codigo": "OD05721211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "LICEO JOSE CALIXTO MORIN",
+                "codigo": "D1486S1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 66
+              },
+              {
+                "name": "LICEO DOCTOR PEDRO DEL CORRAL",
+                "codigo": "S3935D1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 65
+              },
+              {
+                "name": "U.E. SAN JOSÉ DE PUÑO DE ORO",
+                "codigo": "OD05441211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "LICEO DR. VICTOR MANUEL OVALLES",
+                "codigo": "S0236D1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 178
+              },
+              {
+                "name": "LICEO DR. VICTOR MANUEL OVALLES - NOCTURNO",
+                "codigo": "S0236N1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 23
+              },
+              {
+                "name": "U.E. OLGA ESPINOZA DE GONZALEZ",
+                "codigo": "OD11181211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              },
+              {
+                "name": "U.E. GREGORIA SOTO DE INFANTE",
+                "codigo": "OD05641211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E. ANA DE HIGUERA",
+                "codigo": "OD05681211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "E.T.A. RAUL RAFAEL SOTO",
+                "codigo": "S2204D1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              }
+            ]
+          },
+          {
+            "name": "SAN RAFAEL DE LAYA",
+            "liceos": [
+              {
+                "name": "E.T.A. JOSÉ ANTONIO HURTADO ASCANIO",
+                "codigo": "S2787D1211",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 34
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "MIRANDA",
+        "instancia": "https://grupo3.fragata.com.ve",
+        "microservice": "https://node3.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "CALABOZO",
+            "liceos": [
+              {
+                "name": "U.E. CREACION UVERITO PEREÑO",
+                "codigo": "OD00551208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "U.E. SANTA MARIA",
+                "codigo": "OD02531208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "U.E. VICENTE SALIAS",
+                "codigo": "OD02131208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "U.E. PEDRO GUAL",
+                "codigo": "OD02111208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E. PEDRO ALDAO",
+                "codigo": "OD02081208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "LICEO ANTONIO GUZMAN BLANCO",
+                "codigo": "OD02071208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              },
+              {
+                "name": "U.E. JOSE TADEO MONAGAS",
+                "codigo": "OD02061208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. SANTIAGO MARIÑO",
+                "codigo": "OD02051208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "L.N. PALO SECO",
+                "codigo": "OD02271208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "LICEO FRANCISCO AURELIO BEROES PERALTA",
+                "codigo": "OD14131208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E. LICEO JOSE EFRAIN HURTADO",
+                "codigo": "OD10801208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E. PASO DEL CABALLO",
+                "codigo": "OD02241208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. BICENTENARIO DE LAS AMERICAS",
+                "codigo": "OD11441208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 122
+              },
+              {
+                "name": "U.E.N. JOAQUIN CRESPO",
+                "codigo": "S0911D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 72
+              },
+              {
+                "name": "LICEO CELINA ACOSTA DE VIENA",
+                "codigo": "OD11591208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 73
+              },
+              {
+                "name": "U.E. COLEGIO NUESTRA SEÑORA DEL ROSARIO",
+                "codigo": "S240D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 33
+              },
+              {
+                "name": "U.E. COLEGIO MONS. SALUSTIANO CRESPO",
+                "codigo": "S2224D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 76
+              },
+              {
+                "name": "U.E. COLEGIO COROMOTO",
+                "codigo": "S3268D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 184
+              },
+              {
+                "name": "U.E. CASA HOGAR MONS. ARTURO CELESTINO ALVAREZ",
+                "codigo": "S4095D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 88
+              },
+              {
+                "name": "U.E. MONS. RAMON DE JESUS LORETO",
+                "codigo": "PD00381208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              },
+              {
+                "name": "U.E. COLEGIO BERNOULLI",
+                "codigo": "PD00021208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E.N. JUAN GERMAN ROSCIO",
+                "codigo": "OD00711208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 57
+              },
+              {
+                "name": "U.E. COLG.NSTRA. SRA. DE LOS DOLORES",
+                "codigo": "PD00471208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 32
+              },
+              {
+                "name": "LICEO JUAN LEDEZMA",
+                "codigo": "OD121516208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 26
+              },
+              {
+                "name": "L.B. FRANCISCO DE MIRANDA",
+                "codigo": "S1938D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 62
+              },
+              {
+                "name": "U.E. VIRGEN MILAGROSA",
+                "codigo": "PD00641208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 51
+              },
+              {
+                "name": "U.E. MANUELITA SÁENZ",
+                "codigo": "OD09621208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 45
+              },
+              {
+                "name": "LICEO DE TALENTO DEPORTIVO ALCIDES SALINAS",
+                "codigo": "OD10671208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 18
+              },
+              {
+                "name": "U.E.N. DR. JOSE MARIA VARGAS",
+                "codigo": "OD02171208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              },
+              {
+                "name": "U.E. COLEGIO VIRGEN DEL VALLE",
+                "codigo": "PD000868",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 21
+              },
+              {
+                "name": "U.E. INST. TERESA DE LA PARRA",
+                "codigo": "S3416D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 16
+              },
+              {
+                "name": "U.E. BICENTENARIO DE LA BATALLA DE CALABOZO",
+                "codigo": "OD02551208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 9
+              },
+              {
+                "name": "LICEO NACIONAL VERITAS",
+                "codigo": "OD12351208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              },
+              {
+                "name": "LICEO OTTONIEL GUGLIETTA ARMAS",
+                "codigo": "OD12591208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 25
+              },
+              {
+                "name": "LICEO NACIONAL HUMBOLDT",
+                "codigo": "S0232D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 116
+              },
+              {
+                "name": "U.E. ANTONIO ESTEVEZ",
+                "codigo": "S1312D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 51
+              },
+              {
+                "name": "E.T.C. DR RAFAEL LORETO LORETO",
+                "codigo": "S1201D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 18
+              },
+              {
+                "name": "E.T.A. DON RICARDO MONTILLA",
+                "codigo": "T083D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "E.T.I. DR HUMBERTO FERNANDEZ MORAN",
+                "codigo": "OD00661208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              }
+            ]
+          },
+          {
+            "name": "EL CALVARIO",
+            "liceos": [
+              {
+                "name": "L.N. CARLOS DEL POZO",
+                "codigo": "OD11631208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              }
+            ]
+          },
+          {
+            "name": "GUARDATINAJAS",
+            "liceos": [
+              {
+                "name": "U.E. MONTE OSCURO",
+                "codigo": "OD02231208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E.N DR. LUIS JOSE ACOSTA RODRIGUEZ",
+                "codigo": "S1827D1208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 45
+              }
+            ]
+          },
+          {
+            "name": "EL RASTRO",
+            "liceos": [
+              {
+                "name": "U.E.N. DR. LUIS BELTRÁN PRIETO FIGUEROA",
+                "codigo": "OD00141208",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JUAN GERMAN ROSCIO",
+        "instancia": "https://grupo1.fragata.com.ve",
+        "microservice": "https://node1.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "SAN JUAN DE LOS MORROS",
+            "liceos": [
+              {
+                "name": "LICEO DE TALENTO DEPORTIVO MARTIN RAMON BLANCO",
+                "codigo": "OD0991212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 37
+              },
+              {
+                "name": "U.E.C. LEÓN TOPEL WORTMAN",
+                "codigo": "PD00201212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 61
+              },
+              {
+                "name": "U.E.N. JUAN ANTONIO PADILLA",
+                "codigo": "10005786100",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 38
+              },
+              {
+                "name": "U.E. COLEGIO SAN JUAN BAUTISTA",
+                "codigo": "S1696D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 81
+              },
+              {
+                "name": "U.E.N.M. AGUSTIN ARMARIO",
+                "codigo": "PD00121212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E. MONSEÑOR ENRIQUE RODRIGUEZ ALVAREZ",
+                "codigo": "S2167D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 32
+              },
+              {
+                "name": "U.E. VICENTE EMILIO SOJO",
+                "codigo": "S1313D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 83
+              },
+              {
+                "name": "U.E. JOSE ANTONIO PAEZ",
+                "codigo": "OD01461212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 27
+              },
+              {
+                "name": "C.E. FEDERICO BRITO FIGUEROA",
+                "codigo": "OD01271212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "U.E. FRANCISCO DE MIRANDA",
+                "codigo": "OD01441212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 33
+              },
+              {
+                "name": "U.E.N. LUIS BARRIOS CRUZ",
+                "codigo": "7912129",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 146
+              },
+              {
+                "name": "U.E.N. RAFAEL CABRERA MALO",
+                "codigo": "S0912D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 140
+              },
+              {
+                "name": "U.E.C. DR. JOSE MARIA VARGAS",
+                "codigo": "PD00161212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 47
+              },
+              {
+                "name": "U.E.C. ANTONIO MIGUEL MARTÍNEZ",
+                "codigo": "PD00741212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E.C. DOCTOR LUIS JOSÉ ACOSTA RODRÍGUEZ",
+                "codigo": "PD 00921212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 39
+              },
+              {
+                "name": "C.E. JOSE DE LA CRUZ RANGEL CARIAS",
+                "codigo": "OD01751212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 25
+              },
+              {
+                "name": "U.E.C. GABRIELA MISTRAL",
+                "codigo": "PD00061212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 30
+              },
+              {
+                "name": "C.E. DOCTOR JACINTO CONVIT",
+                "codigo": "OD01531212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "L.N. JUAN GERMAN ROSCIO",
+                "codigo": "S0235D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 217
+              },
+              {
+                "name": "U.E.C.A. ANGEL DE LA GUARDA",
+                "codigo": "S3676D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 126
+              },
+              {
+                "name": "U.E.N. JOSE FELIX RIBAS",
+                "codigo": "S1429D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 88
+              },
+              {
+                "name": "C.E.GRAL. PEDRO ZARAZA",
+                "codigo": "OD01421212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              },
+              {
+                "name": "C.E. INMACULADA CONCEPCION",
+                "codigo": "OD01691212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 25
+              },
+              {
+                "name": "U.E.C. DR. JOSE FRANCISCO TORREALBA",
+                "codigo": "S1748D12",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 28
+              },
+              {
+                "name": "U.E. JOSE GREGORIO HERNANDEZ",
+                "codigo": "OD01521212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 14
+              },
+              {
+                "name": "U.E.N. RAFAEL URDANETA",
+                "codigo": "OD01571212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 17
+              },
+              {
+                "name": "E.T.I. PEDRO ZARAZA",
+                "codigo": "OT86D1212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 24
+              }
+            ]
+          },
+          {
+            "name": "PARAPARA",
+            "liceos": [
+              {
+                "name": "U.E.N. JOAQUÍN CRESPO",
+                "codigo": "OD09021212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 25
+              },
+              {
+                "name": "U.E. JUANA RAMÍREZ LA AVANZADORA",
+                "codigo": "OD07911210",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 12
+              }
+            ]
+          },
+          {
+            "name": "CANTAGALLO",
+            "liceos": [
+              {
+                "name": "U.E.N. MANUELA SAENZ",
+                "codigo": "OD09851212",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 31
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SAN JERÒNIMO DE GUAYABAL",
+        "instancia": "https://grupo3.fragata.com.ve",
+        "microservice": "https://node3.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "GUAYABAL",
+            "liceos": [
+              {
+                "name": "U.E. JOSE VALENTIN DANIEL CEBALLOS",
+                "codigo": "OD06581204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "U.E.N. CONC BOLIV DR HECTOR CANCINO",
+                "codigo": "OD06541204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "U.E. SANTIAGO MARIÑO",
+                "codigo": "OD06601204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E. GENERAL FLORENCIO JIMENEZ MADRID",
+                "codigo": "OD06561204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 8
+              },
+              {
+                "name": "U.E. ALEJANDRO HUMBOLT",
+                "codigo": "OD06751204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E. VICENTE SALIAS",
+                "codigo": "OD06611204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "U.E. DR JULIO DE ARMAS",
+                "codigo": "S1052D1204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 75
+              },
+              {
+                "name": "U.E. JOSÉ FÉLIX RIBAS",
+                "codigo": "OD06511204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 9
+              },
+              {
+                "name": "U.E. SALTO ANGEL",
+                "codigo": "ON00791204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 58
+              }
+            ]
+          },
+          {
+            "name": "CAZORLA",
+            "liceos": [
+              {
+                "name": "U.E. CARLOS ARNALDO PÈREZ",
+                "codigo": "OD06471204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "U.E. JUAN BAUTISTA ARISMENDI",
+                "codigo": "OD06701204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "U.E. JOSE FRANCISCO BERMUDES",
+                "codigo": "OD06531204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E. GENERAL MANUEL CEDEÑO",
+                "codigo": "OD06371204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. RIO ORINOCO",
+                "codigo": "OD06771204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "U.E. GISELA ACOSTA",
+                "codigo": "S1316D1204",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SANTA MARIA DE IPIRE",
+        "instancia": "https://grupo4.fragata.com.ve",
+        "microservice": "https://node4.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "SANTA MARIA DE IPIRE",
+            "liceos": [
+              {
+                "name": "U.E.N. BALTAZAR PADRÓN",
+                "codigo": "S823D1214",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 63
+              },
+              {
+                "name": "U.E.N. FRANCISCO DE MIRANDA",
+                "codigo": "OD09881214",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 61
+              }
+            ]
+          },
+          {
+            "name": "ALTAMIRA",
+            "liceos": [
+              {
+                "name": "U.E. CESAR RENGIFO",
+                "codigo": "OD07591214",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "U.E. EZEQUIEL ZAMORA",
+                "codigo": "OD11051214",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JUAN JOSE RONDON",
+        "instancia": "https://grupo4.fragata.com.ve",
+        "microservice": "https://node4.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "LAS MERCEDES",
+            "liceos": [
+              {
+                "name": "LICEO JUAN JOSÉ RONDÓN",
+                "codigo": "OD14071206",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 37
+              },
+              {
+                "name": "U.E. PEDRO ITRIAGO CHACIN",
+                "codigo": "T0366D1206",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 153
+              },
+              {
+                "name": "U.E.C. MIGUEL GONZALEZ CONTRERAS",
+                "codigo": "PD00581106",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "CREACION NOCTURNO LAS MERCEDES",
+                "codigo": "S1883N1206",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 23
+              }
+            ]
+          },
+          {
+            "name": "SANTA RITA DE MANAPIRE",
+            "liceos": [
+              {
+                "name": "U.E. GRAL MANUEL CEDEÑO",
+                "codigo": "OD00571206",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 13
+              }
+            ]
+          },
+          {
+            "name": "CABRUTA",
+            "liceos": [
+              {
+                "name": "U.E. VICENTE YAÑEZ PINZÓN",
+                "codigo": "S1315D1206",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 110
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "EL SOCORRO",
+        "instancia": "https://grupo4.fragata.com.ve",
+        "microservice": "https://node4.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "EL SOCORRO",
+            "liceos": [
+              {
+                "name": "U.E. SIMON BOLIVAR",
+                "codigo": "OD10711203",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 18
+              },
+              {
+                "name": "U.E. GENERALISIMO FRANCISCO DE MIRANDA",
+                "codigo": "OD10701203",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 14
+              },
+              {
+                "name": "U.E.N. JOSE MELECIO CAMACHO",
+                "codigo": "T037OD1203",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 142
+              },
+              {
+                "name": "E.T.A.  HENRY PITTIER",
+                "codigo": "S1053D1203",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 69
+              },
+              {
+                "name": "U.E.C. JOAQUIN CRESPO",
+                "codigo": "PD14151203",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "PEDRO ZARAZA",
+        "instancia": "https://grupo2.fragata.com.ve",
+        "microservice": "https://node2.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "ZARAZA",
+            "liceos": [
+              {
+                "name": "U.E. HENRI PITTIER",
+                "codigo": "OD04301215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 9
+              },
+              {
+                "name": "U.E. LA ESPERANZA",
+                "codigo": "OD04251215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. COROZAL",
+                "codigo": "OD04281215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "U.E. MATA NEGRA",
+                "codigo": "OD04201215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "U.E. EDUARDO DELFÍN MÉNDEZ",
+                "codigo": "SO231D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 263
+              },
+              {
+                "name": "U.E. ANTONIO JOSE SOTILLO",
+                "codigo": "S1199D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 105
+              },
+              {
+                "name": "U.E. PADRE FRANCISCO HURTADO",
+                "codigo": "S1794D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 84
+              },
+              {
+                "name": "UNIDAD EDUCATIVA LA TIGRA",
+                "codigo": "OD0371215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. BELÉN SAN JUAN COLINA",
+                "codigo": "OD11081215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              },
+              {
+                "name": "L.T.D. PROF ARISTOBULO ISTURIZ ALMEIDA",
+                "codigo": "OD11141215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 15
+              },
+              {
+                "name": "UNIDAD EDUCATIVA TAPARITO",
+                "codigo": "OD03791215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "UNIDAD EDUCATIVA EL CARITO",
+                "codigo": "OD03831215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "UNIDAD EDUCATIVA EL PALMERO",
+                "codigo": "OD03871215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "LICEO MASAGUARO (NER N° 154)",
+                "codigo": "OD03911215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "U.E. LA PIEDRA (PEDRO CAMEJO) (NER N° 154)",
+                "codigo": "OD04051215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "UNIDAD EDUCATIVA LA ALEGRIA",
+                "codigo": "OD03841215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "L.B. HUGO RAFAEL CHAVEZ",
+                "codigo": "OD12301215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 56
+              },
+              {
+                "name": "U.E. GRAN MARISCAL DE AYACUCHO",
+                "codigo": "OD09131215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 16
+              },
+              {
+                "name": "U.E. COLEGIO MANUELA SAENZ",
+                "codigo": "PD00671215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 24
+              },
+              {
+                "name": "U.E. COLEGIO ANA MAYO TORREALBA",
+                "codigo": "S4160D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 46
+              },
+              {
+                "name": "U.E. COLEGIO JOSE MARIA AYALA ROMERO",
+                "codigo": "PD00131215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 24
+              },
+              {
+                "name": "U.E. INSTITUTO JESÚS ES SEÑOR",
+                "codigo": "PD00411215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 52
+              },
+              {
+                "name": "E.T.A. CREACION ZARAZA",
+                "codigo": "T0705D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "U.E. MONSEÑOR ARTURO CELESTINO ALVAREZ",
+                "codigo": "S1254N1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 36
+              },
+              {
+                "name": "U.E.C. PEDRO ZARAZA",
+                "codigo": "PD14171215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              }
+            ]
+          },
+          {
+            "name": "SAN JOSE DE UNARE",
+            "liceos": [
+              {
+                "name": "U.E. CREACION SAN JOSE DE UNARE",
+                "codigo": "S4751D1215",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 21
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "JOSE TADEO MONAGAS",
+        "instancia": "https://grupo2.fragata.com.ve",
+        "microservice": "https://node2.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "ALTAGRACIA DE ORITUCO",
+            "liceos": [
+              {
+                "name": "U.E.C. SAN PABLO APÓSTOL",
+                "codigo": "PD11031209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E.C. NUESTRA SEÑORA DE ALTAGRACIA",
+                "codigo": "PD00561209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "UNIDAD EDUCATIVA ALTAGRACIA",
+                "codigo": "S1824D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 124
+              },
+              {
+                "name": "U.E.C. PADRE JUAN DE BARNUEVO",
+                "codigo": "S3920D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 34
+              },
+              {
+                "name": "L.N. FILOSOFO ANDRES BELLO",
+                "codigo": "OD14061209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 37
+              },
+              {
+                "name": "U.E.C. GENERALISIMO FRANCISCO DE MIRANDA",
+                "codigo": "PD11061209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              },
+              {
+                "name": "U.E. JOSE FRANCISCO TORREALBA",
+                "codigo": "S234D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 102
+              },
+              {
+                "name": "E.B. BOLIVARIANO GC-01 OROCOLLAL",
+                "codigo": "OD04911209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 13
+              },
+              {
+                "name": "LICEO GC-54 BOTALON",
+                "codigo": "OD04871209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              },
+              {
+                "name": "U.E.C. BATALLA DE LA VICTORIA",
+                "codigo": "PD00801209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 59
+              },
+              {
+                "name": "LICEO RAMON BUENAHORA",
+                "codigo": "S1200D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 127
+              }
+            ]
+          },
+          {
+            "name": "PASO REAL DE MACAIRA",
+            "liceos": [
+              {
+                "name": "U.E.N. PATRIA NUEVA",
+                "codigo": "OD09431209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 19
+              },
+              {
+                "name": "LICEO RURAL CACIQUE TAMANACO",
+                "codigo": "OD05231209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "LICEO RURAL BOLIVARIANO ARENITAS",
+                "codigo": "OD05201209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              }
+            ]
+          },
+          {
+            "name": "SAN RAFAEL DE ORITUCO",
+            "liceos": [
+              {
+                "name": "U.E. LUISA ROJAS DE GONZÁLEZ",
+                "codigo": "S3627D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 71
+              },
+              {
+                "name": "E.B.B. GC-08 PILONCITO",
+                "codigo": "OD04981209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "ESCUELA BASICA GC-S/N CURIPA",
+                "codigo": "OD04921209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 7
+              }
+            ]
+          },
+          {
+            "name": "LEZAMA",
+            "liceos": [
+              {
+                "name": "UNIDAD EDUCATIVA JESUS BANDRES",
+                "codigo": "S3628D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 56
+              }
+            ]
+          },
+          {
+            "name": "SAN FRANCISCO DE MACAIRA",
+            "liceos": [
+              {
+                "name": "U.E. SAN FRANCISCO DE MACAIRA",
+                "codigo": "S1826D1209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 21
+              },
+              {
+                "name": "L.R.B. G2 196 JABILLAL DE MACAIRA",
+                "codigo": "OD05141209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 8
+              }
+            ]
+          },
+          {
+            "name": "SABANA GRANDE DE ORITUCO",
+            "liceos": [
+              {
+                "name": "LICEO CARLOS SOUBLETTE",
+                "codigo": "10007950802",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 28
+              }
+            ]
+          },
+          {
+            "name": "LIBERTAD DE ORITUCO",
+            "liceos": [
+              {
+                "name": "E.B. GC-34 LUISA CASERES DE ARISMENDI",
+                "codigo": "OD04891209",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "LEONARDO INFANTE",
+        "instancia": "https://grupo4.fragata.com.ve",
+        "microservice": "https://node4.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "VALLE DE LA PASCUA",
+            "liceos": [
+              {
+                "name": "U.E. PROF. JOSE SANCHEZ TORREALBA",
+                "codigo": "OD02971205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 14
+              },
+              {
+                "name": "U.E. JOSÉ GREGORIO GONZÁLEZ",
+                "codigo": "S1314D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 87
+              },
+              {
+                "name": "U.E. JUAN GERMAN ROSCIO",
+                "codigo": "OD09561205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 96
+              },
+              {
+                "name": "U.E. COLEGIO JESUS REDENTOR",
+                "codigo": "PD11071205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 65
+              },
+              {
+                "name": "U.E. COLEGIO JOSE FELIX RIBAS",
+                "codigo": "PD00701205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 66
+              },
+              {
+                "name": "U.E. COLEGIO NUESTRA SEÑORA DE LA CANDELARIA",
+                "codigo": "S3487D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 8
+              },
+              {
+                "name": "U.E. MARIANO MONTILLA",
+                "codigo": "OD02681205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 65
+              },
+              {
+                "name": "U.E. COLEGIO BELEN SAN JUAN",
+                "codigo": "PD11741205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 32
+              },
+              {
+                "name": "L.B. JOSÉ GIL FORTOUL",
+                "codigo": "S233D1205",
+                "secciones": [
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 228
+              },
+              {
+                "name": "UNIDAD EDUCATIVA APAMATE",
+                "codigo": "OD03191205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "COMPLEJO EDUCATIVO LEONARDO INFANTE",
+                "codigo": "OD03201205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "U.E. COLEGIO SU SANTIDAD JUAN PABLO II",
+                "codigo": "PD11021205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 64
+              },
+              {
+                "name": "U.E.R. ANDRES BELLO",
+                "codigo": "S2725D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 24
+              },
+              {
+                "name": "U.E.C. PROF JOSÉ MANUEL CELIS",
+                "codigo": "PD 14081205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "C.E. MIGUEL CELESTINO BOLIVAR BLANCO LOS CAOBOS",
+                "codigo": "OD03071205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              },
+              {
+                "name": "C.E.B. GUILLERMO PALACIOS BOLIVAR -LA HOGAZA",
+                "codigo": "OD03011205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "C.E. DOMINGO MARTINEZ -MATA DE RANCHO",
+                "codigo": "OD03081205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "C.E. JOSE MARIA ZAMORA- LOS ALGODONES",
+                "codigo": "OD03041205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 5
+              },
+              {
+                "name": "C.E. SIMON BOLIVAR - MAYALITO",
+                "codigo": "OD03051205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              },
+              {
+                "name": "C.E.B. MERCEDES ELENA GARCIA DE MELO",
+                "codigo": "OD03001205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "C.E.B. JOSE ANTONIO ABREU",
+                "codigo": "OD02741205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 10
+              },
+              {
+                "name": "C.E. LOURDES CAMERO RAMIREZ",
+                "codigo": "OD02801205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "U.E. JUAN JOSE RONDON",
+                "codigo": "S1054D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 191
+              },
+              {
+                "name": "L.T.D. JORGE ANTONIO RODRIGUEZ",
+                "codigo": "OD14141205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "U.E.C. NUESTRA SEÑORA DEL VALLE",
+                "codigo": "S0241D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 71
+              },
+              {
+                "name": "U.E. COLEGIO ANDRES BELLO",
+                "codigo": "PD00101205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 39
+              },
+              {
+                "name": "U.E. GRAL. JOSÉ ANTONIO PÁEZ",
+                "codigo": "OD03321205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 11
+              },
+              {
+                "name": "U.E.B. LIBERTADOR",
+                "codigo": "OD02921205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E. JESUS LOPEZ ESCOBAR",
+                "codigo": "OD02821205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 6
+              },
+              {
+                "name": "U.E. CELESTINO PERAZA",
+                "codigo": "S1910D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 26
+              },
+              {
+                "name": "U.E. MONSEÑOR RAFAEL CHACIN",
+                "codigo": "OD09471205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 125
+              },
+              {
+                "name": "E.B. PRESBITERO JUAN SANTIAGO GUASCO",
+                "codigo": "OD02712105",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "E.T.A. LUÍS GONZÁLEZ",
+                "codigo": "T377D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 0
+              },
+              {
+                "name": "U.E.C. EL REY JESUS",
+                "codigo": "PD14161205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 29
+              }
+            ]
+          },
+          {
+            "name": "ESPINO",
+            "liceos": [
+              {
+                "name": "COMPLEJO EDUCATIVO GLADYS LEDEZMA",
+                "codigo": "OD03121205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 2
+              },
+              {
+                "name": "C.E. CORONEL VICTOR MANUEL SANCHEZ TORREALBA",
+                "codigo": "OD03151205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 3
+              },
+              {
+                "name": "C.E. DOCTOR JOSE MARIA VARGAS",
+                "codigo": "OD03331205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 4
+              },
+              {
+                "name": "U.E. ENRIQUE BERNARDO NÚÑEZ",
+                "codigo": "S2726D1205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 33
+              },
+              {
+                "name": "COM.EDUC.AQUILINO MAZZOLA GUANDALINI",
+                "codigo": "OD03131205",
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ],
+                "numeroEstudiantes": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+
+    "name": "GUARICO"
+  },
+  {
+    "category": "Educacion_media",
+    "municipios": [
+      {
+        "name": "LIBERTADOR",
+        "instancia": "https://caracas.fragata.com.ve",
+        "microservice": "https://node7.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "SANTA ROSALIA",
+            "liceos": [
+              {
+                "name": "C.E. GRAN COLOMBIA LICEO BOLIVARIANO EDIF BOLÍVAR",
+                "codigo": "N0001D0101",
+                "numeroEstudiantes": 192,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T. GRAN COLOMBIA",
+                "codigo": "N0001D0101",
+                "numeroEstudiantes": 193,
+                "secciones": []
+              },
+              {
+                "name": "U.E. SANTIAGO KEY AYALA",
+                "codigo": "S0016D0101",
+                "numeroEstudiantes": 124,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CARICUAO",
+            "liceos": [
+              {
+                "name": "C.E. CACIQUE CARICUAO",
+                "codigo": "T0353D0104",
+                "numeroEstudiantes": 38,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T.R. FRANCISCO FAJARDO",
+                "codigo": "S0672D0104",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "LICEO RAMÓN DÍAZ SÁNCHEZ",
+                "codigo": "SO862DO104",
+                "numeroEstudiantes": 163,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. CARICUAO",
+                "codigo": "OD02820104",
+                "numeroEstudiantes": 40,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.B. RAFAEL GUINAND",
+                "codigo": "S1279D0104",
+                "numeroEstudiantes": 73,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. CIUDAD CUATRICENTENARIA",
+                "codigo": "OD09840104",
+                "numeroEstudiantes": 113,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. GUAYANA ESEQUIBA",
+                "codigo": "OD00090104",
+                "numeroEstudiantes": 66,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. RAFAEL SEIJAS",
+                "codigo": "S0871D0104",
+                "numeroEstudiantes": 118,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. BENITO JUÁREZ",
+                "codigo": "S0876D0104",
+                "numeroEstudiantes": 120,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSÉ AGUSTÍN MARQUIEGUI",
+                "codigo": "OD00070104",
+                "numeroEstudiantes": 33,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. MIREYA VANEGAS",
+                "codigo": "S2219D0104",
+                "numeroEstudiantes": 91,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. ROBERTO MARTÍNEZ CENTENO",
+                "codigo": "S1570D0104",
+                "numeroEstudiantes": 107,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. TOMÁS VICENTE GONZÁLEZ",
+                "codigo": "S2927D0104",
+                "numeroEstudiantes": 66,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "LA CANDELARIA",
+            "liceos": [
+              {
+                "name": "C.E. ANDRES BELLO",
+                "codigo": "S0002D0102",
+                "numeroEstudiantes": 208,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSE ANGEL ALAMO",
+                "codigo": "S0685D0102",
+                "numeroEstudiantes": 76,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SUCRE",
+            "liceos": [
+              {
+                "name": "C.E. ANDRÉS ELOY BLANCO",
+                "codigo": "S0003D0105",
+                "numeroEstudiantes": 293,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "I",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "J",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. MIGUEL ANTONIO CARO",
+                "codigo": "N0002D0105",
+                "numeroEstudiantes": 173,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T.I. RAFAEL VEGAS",
+                "codigo": "T0059d0106",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "E.T.I. JULIO CALCAÑO",
+                "codigo": "T0068D0105",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "LICEO EDUARDO CALCAÑO",
+                "codigo": "S0719D0105",
+                "numeroEstudiantes": 141,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO JOSÉ ROJAS ARMAS",
+                "codigo": "S0799D0105",
+                "numeroEstudiantes": 91,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. GRAN CACIQUE GUAICAIPURO",
+                "codigo": "OD18760105",
+                "numeroEstudiantes": 84,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. GUSTAVO H MACHADO",
+                "codigo": "S0758D0105",
+                "numeroEstudiantes": 166,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. JOSE FELIX BLANCO",
+                "codigo": "S0748D0105",
+                "numeroEstudiantes": 142,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. ALMIRANTE BRIÓN",
+                "codigo": "S0863D0105",
+                "numeroEstudiantes": 24,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JUAN DE GURUCEAGA",
+                "codigo": "S1404D0105",
+                "numeroEstudiantes": 150,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. NUESTROS ILUSTRES PRÓCERES",
+                "codigo": "OD4570105",
+                "numeroEstudiantes": 22,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. NUEVO HORIZONTE",
+                "codigo": "OD07800105",
+                "numeroEstudiantes": 101,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. BALTAZAR PADRÓN",
+                "codigo": "OD02720105",
+                "numeroEstudiantes": 24,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. FIDEL JESÚS OROZCO",
+                "codigo": "S1922D0105",
+                "numeroEstudiantes": 79,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. FROILÁN NORIEGA",
+                "codigo": "S3386D0105",
+                "numeroEstudiantes": 35,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. LUIS EZPELOSIN",
+                "codigo": "S0010D0105",
+                "numeroEstudiantes": 124,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. MIGUEL ÁNGEL LÓPEZ CÁRDENAS",
+                "codigo": "S1576D0105",
+                "numeroEstudiantes": 70,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. MONSEÑOR RAMÓN INOCENTE LIZARDI",
+                "codigo": "OD03130105",
+                "numeroEstudiantes": 26,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. NICANOR BOLET PERAZA",
+                "codigo": "S0870D0105",
+                "numeroEstudiantes": 162,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. SAN MARTÍN",
+                "codigo": "OD03690105",
+                "numeroEstudiantes": 56,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. SOCORRO MACHADO",
+                "codigo": "OD03580105",
+                "numeroEstudiantes": 23,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CATEDRAL",
+            "liceos": [
+              {
+                "name": "C.E. FERMÍN TORO",
+                "codigo": "S0007D0102",
+                "numeroEstudiantes": 117,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ANTIMANO",
+            "liceos": [
+              {
+                "name": "C.E. PEDRO ELIGIO MENDEZ",
+                "codigo": 6563539,
+                "numeroEstudiantes": 110,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSE PALACIOS",
+                "codigo": "S4768D0104",
+                "numeroEstudiantes": 137,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. SIMÓN BOLÍVAR",
+                "codigo": "OD17920104",
+                "numeroEstudiantes": 231,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. FELIPE FERMÍN PAÚL",
+                "codigo": "S1165DO104",
+                "numeroEstudiantes": 269,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ALTAGRACIA",
+            "liceos": [
+              {
+                "name": "C.E. SIMÓN BOLÍVAR",
+                "codigo": "T0073D0102",
+                "numeroEstudiantes": 107,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.B. ROBERT SERRA",
+                "codigo": "S0874D0103",
+                "numeroEstudiantes": 79,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "EL PARAISO",
+            "liceos": [
+              {
+                "name": "E.B.N. ANTONIO GUZMÁN BLANCO",
+                "codigo": "S0655D0103",
+                "numeroEstudiantes": 147,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T. COMERCIAL LUIS RAZETTI",
+                "codigo": "S0011D0103",
+                "numeroEstudiantes": 149,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T.I. JOSE DE SAN MARTIN",
+                "codigo": "T0061D0103",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "LICEO DE TALENTO DEPORTIVO CARACAS",
+                "codigo": "OD00080103",
+                "numeroEstudiantes": 169,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. ANTONIO MUÑOZ TĖBAR",
+                "codigo": "S0797D0103",
+                "numeroEstudiantes": 193,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. EDOARDO CREMA",
+                "codigo": "S1272D0103",
+                "numeroEstudiantes": 102,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. PABLO ACOSTA ORTIZ",
+                "codigo": "S0694D0103",
+                "numeroEstudiantes": 122,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JUAN RODRÍGUEZ SUÁREZ 3",
+                "codigo": "S1166D0103",
+                "numeroEstudiantes": 93,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "23 DE ENERO",
+            "liceos": [
+              {
+                "name": "E.T.C.R MANUEL PALACIO FAJARDO",
+                "codigo": 7916120,
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "U.E.N. 23 DE ENERO",
+                "codigo": "S1918D0105",
+                "numeroEstudiantes": 62,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. FELIPE TEJERA",
+                "codigo": "S2153D0105",
+                "numeroEstudiantes": 65,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. GABRIELA MISTRAL",
+                "codigo": "S2218D0105",
+                "numeroEstudiantes": 502,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. GABRIELA MISTRAL",
+                "codigo": "S2218DO105",
+                "numeroEstudiantes": 104,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSÉ VICENTE OCHOA",
+                "codigo": "S2154d0105",
+                "numeroEstudiantes": 77,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "MACARAO",
+            "liceos": [
+              {
+                "name": "E.T.R.Z.N  EDUARDO MEZA ISTURIZ",
+                "codigo": "S3138D0104",
+                "numeroEstudiantes": 1,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "ESCUELA LUIS EDUARDO EGUI AROCHA",
+                "codigo": "0D02610104",
+                "numeroEstudiantes": 54,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. PARROQUIA MACARAO",
+                "codigo": "OD0280104",
+                "numeroEstudiantes": 59,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. CENTRO AMÉRICA",
+                "codigo": "OD02590104",
+                "numeroEstudiantes": 43,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JUAN LOVERA",
+                "codigo": "S128OD0104",
+                "numeroEstudiantes": 151,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "LA PASTORA",
+            "liceos": [
+              {
+                "name": "ESCUELA TÉCNICA LINO GALLARDO",
+                "codigo": "T0057D0102",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "LICEO AGUSTÍN AVELEDO",
+                "codigo": "S0001D0102",
+                "numeroEstudiantes": 134,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. PERÚ DE LACROIX",
+                "codigo": "T0060D0102",
+                "numeroEstudiantes": 200,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SAN AGUSTIN",
+            "liceos": [
+              {
+                "name": "E.T.A.V. CRISTOBAL ROJAS",
+                "codigo": "T0048D0102",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "U.E.N. DR ELÍAS RODRÍGUEZ",
+                "codigo": "006563810",
+                "numeroEstudiantes": 51,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N.B. BICENTENARIO REPÚBLICANO",
+                "codigo": "OD18210102",
+                "numeroEstudiantes": 107,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SAN JOSE",
+            "liceos": [
+              {
+                "name": "E.T.C. SANTOS MICHELENA",
+                "codigo": "005788000",
+                "numeroEstudiantes": 0,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO RAFAEL URDANETA",
+                "codigo": "S0014D0102",
+                "numeroEstudiantes": 113,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "COCHE",
+            "liceos": [
+              {
+                "name": "U.E.B. PEDRO EMILIO COLL",
+                "codigo": "S0013D0101",
+                "numeroEstudiantes": 1430,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "I",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T.I. GREGORIO MAC GREGOR",
+                "codigo": "T0238D0101",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "L.N. GRAN CACIQUE TIUNA",
+                "codigo": "OD18890101",
+                "numeroEstudiantes": 52,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "EL VALLE",
+            "liceos": [
+              {
+                "name": "LICEO GENERAL EN JEFE ALBERTO MÜLLER ROJAS",
+                "codigo": "OD18500101",
+                "numeroEstudiantes": 194,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO LUIS CÁRDENAS SAAVEDRA",
+                "codigo": "S0867d0101",
+                "numeroEstudiantes": 130,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO MAESTRA JUDITH LIENDO",
+                "codigo": "S0603D0101",
+                "numeroEstudiantes": 167,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSÉ ÁVALOS",
+                "codigo": "T0071D0101",
+                "numeroEstudiantes": 341,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "EL RECREO",
+            "liceos": [
+              {
+                "name": "LICEO JULIO BUSTAMANTE",
+                "codigo": "S1295D0101",
+                "numeroEstudiantes": 183,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JOSÉ MANUEL NUÑEZ PONTE",
+                "codigo": "SO50D90101",
+                "numeroEstudiantes": 160,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. SIMÓN RODRÍGUEZ",
+                "codigo": "S1273D0102",
+                "numeroEstudiantes": 112,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SAN PEDRO",
+            "liceos": [
+              {
+                "name": "LICEO LEOPOLDO AGUERREVERE",
+                "codigo": "D0815d0101",
+                "numeroEstudiantes": 116,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E. URBANEJA ACHELPOHL",
+                "codigo": "S0017D0101",
+                "numeroEstudiantes": 164,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. HUMBERTO PARODI ALISTER",
+                "codigo": "SD1399D0101",
+                "numeroEstudiantes": 117,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SANTA TERESA",
+            "liceos": [
+              {
+                "name": "U.E.N. TERESA CARREÑO",
+                "codigo": "S0821D0102",
+                "numeroEstudiantes": 107,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. ANTONIO ÁRRAIZ",
+                "codigo": "S0654D0102",
+                "numeroEstudiantes": 83,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "LA VEGA",
+            "liceos": [
+              {
+                "name": "C.E.N. BENILDE ASCANIO",
+                "codigo": "S0006D0103",
+                "numeroEstudiantes": 220,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. PEDRO FONTES",
+                "codigo": "S2797D0103",
+                "numeroEstudiantes": 384,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "H",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "I",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N.  ELBA HERNÁNDEZ DE YANEZ",
+                "codigo": "007918110",
+                "numeroEstudiantes": 191,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JUAN ANTONIO MANDARINO",
+                "codigo": "S1919D0103",
+                "numeroEstudiantes": 53,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "EL JUNQUITO",
+            "liceos": [
+              {
+                "name": "U.E. AUGUSTO PISUÑER",
+                "codigo": "S0757D0105",
+                "numeroEstudiantes": 38,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SAN JUAN",
+            "liceos": [
+              {
+                "name": "U.E.N. CARLOS MORALES",
+                "codigo": "S0826D0103",
+                "numeroEstudiantes": 137,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+
+    "name": "CARACAS"
+  },
+  {
+    "category": "Educacion_media",
+    "municipios": [
+      {
+        "name": "VARGAS",
+        "instancia": "https://laguaira.fragata.com.ve",
+        "microservice": "https://node8.fragata.com.ve",
+        "parroquias": [
+          {
+            "name": "EL JUNKO",
+            "liceos": [
+              {
+                "name": "L.B. EL JUNKO",
+                "codigo": "OD02482401",
+                "numeroEstudiantes": 70,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO CONOPOIMA",
+                "codigo": "OD03162401",
+                "numeroEstudiantes": 5,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CARAYACA",
+            "liceos": [
+              {
+                "name": "E.T.A. VOCES DE CARAYACA",
+                "codigo": "OD02382401",
+                "numeroEstudiantes": 4,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. TIUNA",
+                "codigo": "OD03132401",
+                "numeroEstudiantes": 5,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. GUAICAIPURO",
+                "codigo": "S0828D2401",
+                "numeroEstudiantes": 191,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE TAMANACO",
+                "codigo": "OD03102401",
+                "numeroEstudiantes": 9,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE ARAMAIPURO",
+                "codigo": "OD03152401",
+                "numeroEstudiantes": 29,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CARAPAICA",
+                "codigo": "OD03122401",
+                "numeroEstudiantes": 33,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. GUAICAMACUARE",
+                "codigo": "OD03922401",
+                "numeroEstudiantes": 3,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE CARIBE",
+                "codigo": "OD03142401",
+                "numeroEstudiantes": 4,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. JOSEFA JOAQUINA SÁNCHEZ BASTIDAS",
+                "codigo": "OD00252401",
+                "numeroEstudiantes": 30,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. TARAMAS",
+                "codigo": "OD00592401",
+                "numeroEstudiantes": 11,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. TARMA",
+                "codigo": "OD03112401",
+                "numeroEstudiantes": 11,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE GUACAMAYO",
+                "codigo": "OD03992401",
+                "numeroEstudiantes": 7,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.B. CARAYACA 7 NÚCLEOS",
+                "codigo": "OD02402401",
+                "numeroEstudiantes": 18,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE PARAMACONI",
+                "codigo": "OD04042401",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "L.N. CACICA ANASOLI",
+                "codigo": "OD03962401",
+                "numeroEstudiantes": 1,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACICA APACUANA",
+                "codigo": "OD03952401",
+                "numeroEstudiantes": 4,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CATIA LA MAR",
+            "liceos": [
+              {
+                "name": "E.T.I. PROF. CARLOS FIOL",
+                "codigo": "T0035D402",
+                "numeroEstudiantes": 47,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. EMILIO GIMON STERLING",
+                "codigo": "OD03992402",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "L.N. GUSTAVO OLIVARES BOSQUE",
+                "codigo": "S2109D2402",
+                "numeroEstudiantes": 153,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. NARCISO GONELL",
+                "codigo": "S1163D2402",
+                "numeroEstudiantes": 199,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "G",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N.ANTONIO JOSÉ DE SUCRE",
+                "codigo": "OD03982402",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              }
+            ]
+          },
+          {
+            "name": "URIMARE",
+            "liceos": [
+              {
+                "name": "L.N. ANTON MAKARENKO",
+                "codigo": "0D03022402",
+                "numeroEstudiantes": 121,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. ARMANDO REVERON",
+                "codigo": "S0766D2402",
+                "numeroEstudiantes": 228,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. HUGO CHÁVEZ",
+                "codigo": "OD02972402",
+                "numeroEstudiantes": 164,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CARLOS SOUBLETTE",
+            "liceos": [
+              {
+                "name": "U.E.N.B. CRUZ FELIPE IRIARTE",
+                "codigo": "OD00462403",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              },
+              {
+                "name": "L.N. LORENZO GONZÁLEZ",
+                "codigo": "T-0358D2403",
+                "numeroEstudiantes": 67,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. MARIANO MONTILLA",
+                "codigo": "SO887D2403",
+                "numeroEstudiantes": 43,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "LICEO TALENTO DEPORTIVO DOUGLAS CARDOZO",
+                "codigo": "OD02342403",
+                "numeroEstudiantes": 85,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. ARCHIPIÉLAGO LOS ROQUES",
+                "codigo": "OD00502403",
+                "numeroEstudiantes": 14,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. DR. JOSÉ MARÍA VARGAS",
+                "codigo": "S0021D2403",
+                "numeroEstudiantes": 72,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "MAIQUETIA",
+            "liceos": [
+              {
+                "name": "L.B. FERNANDO TORO",
+                "codigo": "S0855D2403",
+                "numeroEstudiantes": 164,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "E.T. LICENCIADO ARANDA",
+                "codigo": "T0075D2403",
+                "numeroEstudiantes": 69,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. EVELIA AVILAN DE PIMENTEL",
+                "codigo": "S1681D2403",
+                "numeroEstudiantes": 80,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "LA GUAIRA",
+            "liceos": [
+              {
+                "name": "L.N. BOLIVARIANO REPÚBLICA DE PANAMÁ",
+                "codigo": "OD02562403",
+                "numeroEstudiantes": 120,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "MACUTO",
+            "liceos": [
+              {
+                "name": "L.N. BOLIVARIANO JOSE MARIA ESPAÑA",
+                "codigo": 7914460,
+                "numeroEstudiantes": 123,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. PEDRO ELÍAS GUTIÉRREZ",
+                "codigo": "S1269D2404",
+                "numeroEstudiantes": 60,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. SAN JOSÉ DE GALIPAN",
+                "codigo": "OD00282404",
+                "numeroEstudiantes": 0,
+                "secciones": []
+              }
+            ]
+          },
+          {
+            "name": "CARABALLEDA",
+            "liceos": [
+              {
+                "name": "C.E. CORAPAL",
+                "codigo": "OD00482404",
+                "numeroEstudiantes": 37,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "U.E.N. JUAN JOSÉ MENDOZA",
+                "codigo": "S0858D2404",
+                "numeroEstudiantes": 198,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "F",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "C.E. CARABALLEDA",
+                "codigo": "OD00312404",
+                "numeroEstudiantes": 42,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "NAIGUATA",
+            "liceos": [
+              {
+                "name": "U.E.N. CACIQUE NAIGUATÁ",
+                "codigo": "S1164D2404",
+                "numeroEstudiantes": 136,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "C",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "D",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "E",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "CARUAO",
+            "liceos": [
+              {
+                "name": "L.B. CARUAO",
+                "codigo": "S2106D2404",
+                "numeroEstudiantes": 36,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  },
+                  {
+                    "name": "B",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. JOSÉ LEONARDO CHIRINO",
+                "codigo": "OD04002404",
+                "numeroEstudiantes": 19,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. CACIQUE PAISANA",
+                "codigo": "0D03932404",
+                "numeroEstudiantes": 18,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              },
+              {
+                "name": "L.N. JUAN EVANGELISTA ECHARRY",
+                "codigo": "OD04012404",
+                "numeroEstudiantes": 19,
+                "secciones": [
+                  {
+                    "name": "A",
+                    "estudiantes": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+
+    "name": "LA GUAIRA"
+  },
+  {
+    "category": "Educacion_superior",
+    "carreras": [
+      {
+        "name": "INGENIERÍA EN INFORMÁTICA",
+        "secciones": ["1", "2", "3", "4"]
+      },
+      {
+        "name": "INGENIERÍA AGRONÓMICA",
+        "secciones": ["1", "2", "3", "4", "5", "6"]
+      }
+    ],
+
+    "name": "U.N.E. ROMULO GALLEGOS"
+  },
+  {
+    "category": "Educacion_superior",
+    "carreras": [
+      {
+        "name": "FACYT",
+        "secciones": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      {
+        "name": "CURSO INTRODUCTORIO FACYT",
+        "secciones": ["1", "2", "3", "4", "5", "6"]
+      }
+    ],
+
+    "name": "UNIVERSIDAD DE CARABOBO"
+  },
+  {
+    "category": "Educacion_superior",
+    "carreras": [
+      {
+        "name": "FACULTAD EN CIENCIAS",
+        "secciones": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+      }
+    ],
+
+    "name": "UNIVERSIDAD CENTRAL DE VENEZUELA"
+  },
+  {
+    "category": "Educacion_superior",
+    "carreras": [
+      {
+        "name": "MATEMÁTICAS 1",
+        "secciones": ["1", "2"]
+      }
+    ],
+
+    "name": "ACADEMIA MILITAR DEL EJERCITO"
+  },
+  {
+    "category": "Visitante"
+  }
+]

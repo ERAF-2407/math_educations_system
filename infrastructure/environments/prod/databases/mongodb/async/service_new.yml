@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-async
+  namespace: fragata
+spec:
+  clusterIP: None # Requerido para StatefulSet
+  selector:
+    app: mongodb-async
+  ports:
+    - port: 27019
+      targetPort: 27017
+      name: mongodb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-async-external-0
+  namespace: fragata
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-async-0
+  ports:
+    - port: 27019
+      targetPort: 27017
+      nodePort: 32019
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-async-external-1
+  namespace: fragata
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-async-1
+  ports:
+    - port: 27019
+      targetPort: 27017
+      nodePort: 32119
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-async-external-2
+  namespace: fragata
+spec:
+  type: NodePort
+  selector:
+    statefulset.kubernetes.io/pod-name: mongodb-async-2
+  ports:
+    - port: 27019
+      targetPort: 27017
+      nodePort: 32219

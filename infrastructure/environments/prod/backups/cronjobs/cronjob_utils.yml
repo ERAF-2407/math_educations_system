@@ -1,0 +1,80 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: backup-utils
+  namespace: fragata
+spec:
+  schedule: "0 03 * * *"  # Todos los días a las 23:00 de Venezuela
+  timeZone: "UTC"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 300
+      template:
+        spec:
+          containers:
+            - name: backup
+              image: alpine:latest
+              command:
+                - sh
+                - -c
+                - |
+                  set -e
+
+                  echo "🔧 Instalando herramientas..."
+                  apk add --no-cache mongodb-tools openssh rsync zip coreutils tzdata
+
+                  DATE=$(date +%y%m%d)
+                  DUMPDIR="/tmp/fragata_utils_$DATE"
+                  ZIPFILE="/tmp/fragata_utils_$DATE.zip"
+
+                  echo "🔐 Configurando SSH..."
+                  mkdir -p /root/.ssh
+                  echo "$SSH_PRIVATE_KEY" > /root/.ssh/id_rsa
+                  chmod 600 /root/.ssh/id_rsa
+                  ssh-keyscan -p 9005 200.44.171.177 >> /root/.ssh/known_hosts
+
+                  echo "📦 Ejecutando mongodump..."
+                  mongodump \
+                    --host=mongo-utils-svc.fragata.svc.cluster.local \
+                    --port=27018 \
+                    --username="$MONGO_USERNAME" \
+                    --password="$MONGO_PASSWORD" \
+                    --authenticationDatabase=admin \
+                    --db=Fragata_Utils \
+                    --out="$DUMPDIR"
+
+                  EXIT_CODE=$?
+                  if [ $EXIT_CODE -ne 0 ]; then
+                    echo "❌ mongodump falló con código $EXIT_CODE"
+                    exit $EXIT_CODE
+                  fi
+
+                  echo "🧪 Verificando directorio: $DUMPDIR"
+                  ls -la "$DUMPDIR" || { echo "❌ Directorio no creado. Abortando."; exit 1; }
+
+                  echo "📦 Comprimiendo backup..."
+                  cd /tmp && zip -r "$ZIPFILE" "fragata_utils_$DATE"
+
+                  echo "📤 Enviando por rsync..."
+                  rsync -avz -e "ssh -p 9005 -o StrictHostKeyChecking=no" "$ZIPFILE" administrator@200.44.171.177:/home/administrator/backups/utils/
+
+                  echo "✅ Backup fragata_utils completado"
+              env:
+                - name: SSH_PRIVATE_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: fragata-ssh-key
+                      key: id_fragata_backups
+                - name: MONGO_USERNAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: mongo-backup-secret
+                      key: username
+                - name: MONGO_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: mongo-backup-secret
+                      key: password
+          restartPolicy: Never

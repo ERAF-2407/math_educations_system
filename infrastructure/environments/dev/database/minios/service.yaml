@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-minios-svc
+  namespace: fragata-dev
+spec:
+  type: ClusterIP
+  ports:
+    - name: api
+      port: 9000
+      targetPort: 9000
+  selector:
+    app: minios
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: fragata-minios-web-svc
+  namespace: fragata-dev
+spec:
+  type: NodePort
+  ports:
+    - name: console
+      port: 9001
+      targetPort: 9001
+      nodePort: 31900
+  selector:
+    app: minios
